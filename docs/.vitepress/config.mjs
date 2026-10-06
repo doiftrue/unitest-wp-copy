@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress';
 
 const guideSidebar = [
 	{ text: 'Start here', link: '/guide/getting-started' },
+	{ text: 'Why?', link: '/guide/why-unitest-wp-copy' },
 	{ text: 'Runtime', link: '/guide/runtime' },
 	{ text: 'Constants', link: '/reference/constants' },
 	{ text: 'Options', link: '/reference/options' },
