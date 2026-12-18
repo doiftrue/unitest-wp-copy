@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-filter-sentinel.php (WP 7.1.2)
+// wp-includes/class-wp-filter-sentinel.php (WP 7.1.5)
 if( ! class_exists( 'WP_Filter_Sentinel' ) ) :
 	class WP_Filter_Sentinel {}
 endif;
