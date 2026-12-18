@@ -1,6 +1,7 @@
 <?php
 
 return [
+	'wp_truncate_slug'                   => '7.2.0',
 	'sanitize_locale_name'               => '6.2.1',
 	'_make_clickable_rel_attr'           => '6.2.0',
 	'esc_xml'                            => '5.5.0',

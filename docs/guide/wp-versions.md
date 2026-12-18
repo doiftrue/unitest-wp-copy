@@ -10,6 +10,7 @@ Install the package line that matches the WordPress line you need to test:
 
 | WordPress line | Composer constraint |
 | --- | --- |
+| 7.2 | `doiftrue/unitest-wp-copy:7.2.*` |
 | 7.1 | `doiftrue/unitest-wp-copy:7.1.*` |
 | 7.0 | `doiftrue/unitest-wp-copy:7.0.*` |
 | 6.9 | `doiftrue/unitest-wp-copy:6.9.*` |

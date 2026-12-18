@@ -1,4 +1,4 @@
-The following functions and classes are available in this (unit test) environment. Symbols are copied from WordPress 7.1.2.
+The following functions and classes are available in this (unit test) environment. Symbols are copied from WordPress 7.2.
 
 Runtime-adapted classes (NOT mockable via WP_Mock).
 Partially copied WordPress classes provided by the runtime. Use them directly or extend them to build your own mock.
@@ -25,6 +25,7 @@ Method marks: `[wp]` — unchanged copied WordPress method, `[adapted]` — runt
         is_dispatching()             [wp]
         register_route()             [wp]
         remove_header()              [adapted]
+        resolve_data_processing()    [wp]
         response_to_data()           [wp]
         send_header()                [adapted]
         send_headers()               [wp]
@@ -1021,6 +1022,7 @@ wp_throttle_comment_flood()
 wp_timezone()
 wp_trim_excerpt()
 wp_trim_words()
+wp_truncate_slug()
 wp_unique_id_from_values()
 wp_unregister_ability()
 wp_unregister_ability_category()

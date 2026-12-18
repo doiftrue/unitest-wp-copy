@@ -37,6 +37,8 @@ return [
 			'WP_REST_Response',
 		],
 		'methods' => [
+			'resolve_data_processing'    => '7.2.0',
+			'find_handler_for_request'   => '7.2.0',
 			'get_target_hints_for_link'  => '6.7.0',
 			'is_dispatching'             => '6.5.0',
 			'match_request_to_handler'   => '5.6.0',

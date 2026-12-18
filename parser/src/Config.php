@@ -158,6 +158,9 @@ class Config {
 			$target_file = version_compare( $this->wp_version_line, $mv_data['moved_in'], '<' ) ? $from : $to;
 			$other_file  = $target_file === $from ? $to : $from;
 
+			// Keep both paths so the copier can clear output from the previous WP line.
+			$base_config[ $other_file ] ??= [];
+
 			if( isset( $base_config[ $target_file ][ $func_name ] ) ){
 				continue;
 			}

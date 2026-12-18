@@ -10,12 +10,18 @@ class Functions_Copier extends Symbols_Copy_Strategy {
 		$items = [];
 
 		foreach( $this->config->funcs_data as $rel_file => $funcs_data ){
-			foreach( $this->split_target_func_names( $funcs_data ) as $target => $func_names ){
-				$items[] = [
+			$targets = $this->split_target_func_names( $funcs_data );
+
+			foreach( [ 'regular', 'mockable' ] as $target ){
+				$item = [
 					'target'     => $target,
 					'rel_file'   => $rel_file,
-					'func_names' => $func_names,
+					'func_names' => $targets[ $target ] ?? [],
 				];
+
+				if( $item['func_names'] || is_file( $this->get_dest_file( $item ) ) ){
+					$items[] = $item;
+				}
 			}
 		}
 
@@ -73,6 +79,9 @@ class Functions_Copier extends Symbols_Copy_Strategy {
 	public function generate_content( array $item ): string {
 		$rel_file = $item['rel_file'];
 		$func_names = $item['func_names'];
+		if( ! $func_names ){
+			return '';
+		}
 
 		$core_file_content = file_get_contents( "{$this->config->wp_core_dir}/$rel_file" );
 		$all_funcs_data = Helpers::get_class_func_code_from_php_code( $core_file_content, [ 'type' => 'func' ] );
