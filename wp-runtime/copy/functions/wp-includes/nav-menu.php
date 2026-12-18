@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/nav-menu.php (WP 7.1.2)
+// wp-includes/nav-menu.php (WP 7.2)
 if( ! function_exists( '_wp_reset_invalid_menu_item_parent' ) ) :
 	function _wp_reset_invalid_menu_item_parent( $menu_item_data ) {
 		if ( ! is_array( $menu_item_data ) ) {
@@ -21,7 +21,7 @@ if( ! function_exists( '_wp_reset_invalid_menu_item_parent' ) ) :
 	}
 endif;
 
-// wp-includes/nav-menu.php (WP 7.1.2)
+// wp-includes/nav-menu.php (WP 7.2)
 if( ! function_exists( 'wp_map_nav_menu_locations' ) ) :
 	function wp_map_nav_menu_locations( $new_nav_menu_locations, $old_nav_menu_locations ) {
 		$registered_nav_menus   = get_registered_nav_menus();
@@ -75,7 +75,7 @@ if( ! function_exists( 'wp_map_nav_menu_locations' ) ) :
 					// ...actually match!
 					if ( is_string( $new_location ) && false === stripos( $new_location, $slug ) && false === stripos( $slug, $new_location ) ) {
 						continue;
-					} elseif ( is_numeric( $new_location ) && $new_location !== $slug ) {
+					} elseif ( ! is_string( $new_location ) ) {
 						continue;
 					}
 	
@@ -88,7 +88,7 @@ if( ! function_exists( 'wp_map_nav_menu_locations' ) ) :
 							// ... have a match as well.
 							if ( is_string( $location ) && false === stripos( $location, $slug ) && false === stripos( $slug, $location ) ) {
 								continue;
-							} elseif ( is_numeric( $location ) && $location !== $slug ) {
+							} elseif ( ! is_string( $location ) ) {
 								continue;
 							}
 	
@@ -114,14 +114,14 @@ if( ! function_exists( 'wp_map_nav_menu_locations' ) ) :
 	}
 endif;
 
-// wp-includes/nav-menu.php (WP 7.1.2)
+// wp-includes/nav-menu.php (WP 7.2)
 if( ! function_exists( '_is_valid_nav_menu_item' ) ) :
 	function _is_valid_nav_menu_item( $item ) {
 		return empty( $item->_invalid );
 	}
 endif;
 
-// wp-includes/nav-menu.php (WP 7.1.2)
+// wp-includes/nav-menu.php (WP 7.2)
 if( ! function_exists( 'unregister_nav_menu' ) ) :
 	function unregister_nav_menu( $location ) {
 		global $_wp_registered_nav_menus;
@@ -137,7 +137,7 @@ if( ! function_exists( 'unregister_nav_menu' ) ) :
 	}
 endif;
 
-// wp-includes/nav-menu.php (WP 7.1.2)
+// wp-includes/nav-menu.php (WP 7.2)
 if( ! function_exists( 'register_nav_menus' ) ) :
 	function register_nav_menus( $locations = array() ) {
 		global $_wp_registered_nav_menus;
@@ -155,7 +155,7 @@ if( ! function_exists( 'register_nav_menus' ) ) :
 	}
 endif;
 
-// wp-includes/nav-menu.php (WP 7.1.2)
+// wp-includes/nav-menu.php (WP 7.2)
 if( ! function_exists( 'register_nav_menu' ) ) :
 	function register_nav_menu( $location, $description ) {
 		register_nav_menus( array( $location => $description ) );

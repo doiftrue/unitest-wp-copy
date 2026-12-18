@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/taxonomy.php (WP 7.1.2)
+// wp-includes/taxonomy.php (WP 7.2)
 if( ! function_exists( 'unregister_taxonomy_for_object_type' ) ) :
 	function unregister_taxonomy_for_object_type( $taxonomy, $object_type ) {
 		global $wp_taxonomies;
@@ -36,7 +36,7 @@ if( ! function_exists( 'unregister_taxonomy_for_object_type' ) ) :
 	}
 endif;
 
-// wp-includes/taxonomy.php (WP 7.1.2)
+// wp-includes/taxonomy.php (WP 7.2)
 if( ! function_exists( 'register_taxonomy_for_object_type' ) ) :
 	function register_taxonomy_for_object_type( $taxonomy, $object_type ) {
 		global $wp_taxonomies;
@@ -70,7 +70,7 @@ if( ! function_exists( 'register_taxonomy_for_object_type' ) ) :
 	}
 endif;
 
-// wp-includes/taxonomy.php (WP 7.1.2)
+// wp-includes/taxonomy.php (WP 7.2)
 if( ! function_exists( 'sanitize_term' ) ) :
 	function sanitize_term( $term, $taxonomy, $context = 'display' ) {
 		$fields = array( 'term_id', 'name', 'description', 'slug', 'count', 'parent', 'term_group', 'term_taxonomy_id', 'object_id' );
@@ -101,7 +101,7 @@ if( ! function_exists( 'sanitize_term' ) ) :
 	}
 endif;
 
-// wp-includes/taxonomy.php (WP 7.1.2)
+// wp-includes/taxonomy.php (WP 7.2)
 if( ! function_exists( 'sanitize_term_field' ) ) :
 	function sanitize_term_field( $field, $value, $term_id, $taxonomy, $context ) {
 		$int_fields = array( 'parent', 'term_id', 'count', 'term_group', 'term_taxonomy_id', 'object_id' );
@@ -127,8 +127,8 @@ if( ! function_exists( 'sanitize_term_field' ) ) :
 			 *
 			 * @since 2.3.0
 			 *
-			 * @param mixed $value     Value of the term field.
-			 * @param int   $term_id   Term ID.
+			 * @param mixed  $value    Value of the term field.
+			 * @param int    $term_id  Term ID.
 			 * @param string $taxonomy Taxonomy slug.
 			 */
 			$value = apply_filters( "edit_term_{$field}", $value, $term_id, $taxonomy );

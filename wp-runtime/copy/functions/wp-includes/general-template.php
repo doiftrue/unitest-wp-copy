@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_preload_resources' ) ) :
 	function wp_preload_resources() {
 		/**
@@ -17,7 +17,8 @@ if( ! function_exists( 'wp_preload_resources' ) ) :
 		 *     @type array ...$0 {
 		 *         Array of resource attributes.
 		 *
-		 *         @type string $href          URL to include in resource preloads. Required.
+		 *         @type string $href          URL to include in resource preloads. May be omitted
+		 *                                     for an image preloaded by its `$imagesrcset`.
 		 *         @type string $as            How the browser should treat the resource
 		 *                                     (`script`, `style`, `image`, `document`, etc).
 		 *         @type string $crossorigin   Indicates the CORS policy of the specified resource.
@@ -51,9 +52,7 @@ if( ! function_exists( 'wp_preload_resources' ) ) :
 				}
 				$unique_resources[ $href ] = $attributes;
 				// Media can use imagesrcset and not href.
-			} elseif ( ( 'image' === $resource['as'] ) &&
-				( isset( $resource['imagesrcset'] ) || isset( $resource['imagesizes'] ) )
-			) {
+			} elseif ( isset( $resource['as'], $resource['imagesrcset'] ) && 'image' === $resource['as'] ) {
 				if ( isset( $unique_resources[ $resource['imagesrcset'] ] ) ) {
 					continue;
 				}
@@ -105,7 +104,7 @@ if( ! function_exists( 'wp_preload_resources' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_required_field_indicator' ) ) :
 	function wp_required_field_indicator() {
 		/* translators: Character to identify required form fields. */
@@ -123,7 +122,7 @@ if( ! function_exists( 'wp_required_field_indicator' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_required_field_message' ) ) :
 	function wp_required_field_message() {
 		$message = sprintf(
@@ -143,14 +142,14 @@ if( ! function_exists( 'wp_required_field_message' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_readonly' ) ) :
 	function wp_readonly( $readonly_value, $current = true, $display = true ) {
 		return __checked_selected_helper( $readonly_value, $current, $display, 'readonly' );
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_strict_cross_origin_referrer' ) ) :
 	function wp_strict_cross_origin_referrer() {
 		?>
@@ -159,7 +158,7 @@ if( ! function_exists( 'wp_strict_cross_origin_referrer' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_body_open' ) ) :
 	function wp_body_open() {
 		/**
@@ -171,7 +170,7 @@ if( ! function_exists( 'wp_body_open' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_resource_hints' ) ) :
 	function wp_resource_hints() {
 		$hints = array(
@@ -281,7 +280,7 @@ if( ! function_exists( 'wp_resource_hints' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_dependencies_unique_hosts' ) ) :
 	function wp_dependencies_unique_hosts() {
 		global $wp_scripts, $wp_styles;
@@ -312,7 +311,7 @@ if( ! function_exists( 'wp_dependencies_unique_hosts' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'get_language_attributes' ) ) :
 	function get_language_attributes( $doctype = 'html' ) {
 		$attributes = array();
@@ -343,14 +342,14 @@ if( ! function_exists( 'get_language_attributes' ) ) :
 		 * @since 2.5.0
 		 * @since 4.3.0 Added the `$doctype` parameter.
 		 *
-		 * @param string $output A space-separated list of language attributes.
+		 * @param string $output  A space-separated list of language attributes.
 		 * @param string $doctype The type of HTML document (xhtml|html).
 		 */
 		return apply_filters( 'language_attributes', $output, $doctype );
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_registration_url' ) ) :
 	function wp_registration_url() {
 		/**
@@ -364,7 +363,7 @@ if( ! function_exists( 'wp_registration_url' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_login_form' ) ) :
 	function wp_login_form( $args = array() ) {
 		$defaults = array(
@@ -497,14 +496,14 @@ if( ! function_exists( 'wp_login_form' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'disabled' ) ) :
 	function disabled( $disabled, $current = true, $display = true ) {
 		return __checked_selected_helper( $disabled, $current, $display, 'disabled' );
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( '__checked_selected_helper' ) ) :
 	function __checked_selected_helper( $helper, $current, $display, $type ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionDoubleUnderscore,PHPCompatibility.FunctionNameRestrictions.ReservedFunctionNames.FunctionDoubleUnderscore
 		if ( (string) $helper === (string) $current ) {
@@ -521,7 +520,7 @@ if( ! function_exists( '__checked_selected_helper' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_login_url' ) ) :
 	function wp_login_url( $redirect = '', $force_reauth = false ) {
 		$login_url = site_url( 'wp-login.php', 'login' );
@@ -548,14 +547,12 @@ if( ! function_exists( 'wp_login_url' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_admin_css_color' ) ) :
 	function wp_admin_css_color( $key, $name, $url, $colors = array(), $icons = array() ) {
 		global $_wp_admin_css_colors;
 	
-		if ( ! isset( $_wp_admin_css_colors ) ) {
-			$_wp_admin_css_colors = array();
-		}
+		$_wp_admin_css_colors ??= array();
 	
 		$_wp_admin_css_colors[ $key ] = (object) array(
 			'name'        => $name,
@@ -566,14 +563,14 @@ if( ! function_exists( 'wp_admin_css_color' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'language_attributes' ) ) :
 	function language_attributes( $doctype = 'html' ) {
 		echo get_language_attributes( $doctype );
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'rsd_link' ) ) :
 	function rsd_link() {
 		printf(
@@ -583,7 +580,7 @@ if( ! function_exists( 'rsd_link' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_footer' ) ) :
 	function wp_footer() {
 		/**
@@ -595,7 +592,7 @@ if( ! function_exists( 'wp_footer' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_meta' ) ) :
 	function wp_meta() {
 		/**
@@ -607,7 +604,7 @@ if( ! function_exists( 'wp_meta' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'calendar_week_mod' ) ) :
 	function calendar_week_mod( $num ) {
 		$base = 7;
@@ -615,7 +612,7 @@ if( ! function_exists( 'calendar_week_mod' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'wp_head' ) ) :
 	function wp_head() {
 		/**
@@ -627,7 +624,7 @@ if( ! function_exists( 'wp_head' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'allowed_tags' ) ) :
 	function allowed_tags() {
 		global $allowedtags;
@@ -645,7 +642,7 @@ if( ! function_exists( 'allowed_tags' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'get_archives_link' ) ) :
 	function get_archives_link( $url, $text, $format = 'html', $before = '', $after = '', $selected = false ) {
 		$text         = wptexturize( $text );
@@ -682,21 +679,21 @@ if( ! function_exists( 'get_archives_link' ) ) :
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'checked' ) ) :
 	function checked( $checked, $current = true, $display = true ) {
 		return __checked_selected_helper( $checked, $current, $display, 'checked' );
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'selected' ) ) :
 	function selected( $selected, $current = true, $display = true ) {
 		return __checked_selected_helper( $selected, $current, $display, 'selected' );
 	}
 endif;
 
-// wp-includes/general-template.php (WP 7.1.2)
+// wp-includes/general-template.php (WP 7.2)
 if( ! function_exists( 'bloginfo' ) ) :
 	function bloginfo( $show = '' ) {
 		echo get_bloginfo( $show, 'display' );

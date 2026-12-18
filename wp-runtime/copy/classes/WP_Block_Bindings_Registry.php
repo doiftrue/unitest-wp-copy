@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-block-bindings-registry.php (WP 7.1.2)
+// wp-includes/class-wp-block-bindings-registry.php (WP 7.2)
 if( ! class_exists( 'WP_Block_Bindings_Registry' ) ) :
 	class WP_Block_Bindings_Registry {
 	
@@ -70,6 +70,8 @@ if( ! class_exists( 'WP_Block_Bindings_Registry' ) ) :
 		 *     @type string[] $uses_context       Optional. Array of values to add to block `uses_context` needed by the source.
 		 * }
 		 * @return WP_Block_Bindings_Source|false Source when the registration was successful, or `false` on failure.
+		 *
+		 * @phpstan-param lowercase-string&non-falsy-string $source_name
 		 */
 		public function register( string $source_name, array $source_properties ) {
 			if ( ! is_string( $source_name ) ) {
@@ -262,9 +264,7 @@ if( ! class_exists( 'WP_Block_Bindings_Registry' ) ) :
 		 * @return WP_Block_Bindings_Registry The main instance.
 		 */
 		public static function get_instance() {
-			if ( null === self::$instance ) {
-				self::$instance = new self();
-			}
+			self::$instance ??= new self();
 	
 			return self::$instance;
 		}

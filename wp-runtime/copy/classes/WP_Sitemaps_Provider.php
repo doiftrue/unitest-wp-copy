@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/sitemaps/class-wp-sitemaps-provider.php (WP 7.1.2)
+// wp-includes/sitemaps/class-wp-sitemaps-provider.php (WP 7.2)
 if( ! class_exists( 'WP_Sitemaps_Provider' ) ) :
 	abstract class WP_Sitemaps_Provider {
 		/**
@@ -163,7 +163,7 @@ if( ! class_exists( 'WP_Sitemaps_Provider' ) ) :
 		 *
 		 * @since 5.5.0
 		 *
-		 * @return array List of object subtypes objects keyed by their name.
+		 * @return array<string, object> List of object subtypes objects keyed by their name.
 		 */
 		public function get_object_subtypes() {
 			return array();

@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-block-type-registry.php (WP 7.1.2)
+// wp-includes/class-wp-block-type-registry.php (WP 7.2)
 if( ! class_exists( 'WP_Block_Type_Registry' ) ) :
 	class WP_Block_Type_Registry {
 		/**
@@ -35,6 +35,8 @@ if( ! class_exists( 'WP_Block_Type_Registry' ) ) :
 		 *                                   of `WP_Block_Type`. See WP_Block_Type::__construct() for information
 		 *                                   on accepted arguments. Default empty array.
 		 * @return WP_Block_Type|false The registered block type on success, or false on failure.
+		 *
+		 * @phpstan-param (lowercase-string&non-falsy-string)|WP_Block_Type $name
 		 */
 		public function register( $name, $args = array() ) {
 			$block_type = null;
@@ -186,9 +188,7 @@ if( ! class_exists( 'WP_Block_Type_Registry' ) ) :
 		 * @return WP_Block_Type_Registry The main instance.
 		 */
 		public static function get_instance() {
-			if ( null === self::$instance ) {
-				self::$instance = new self();
-			}
+			self::$instance ??= new self();
 	
 			return self::$instance;
 		}

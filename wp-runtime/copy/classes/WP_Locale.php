@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-locale.php (WP 7.1.2)
+// wp-includes/class-wp-locale.php (WP 7.2)
 if( ! class_exists( 'WP_Locale' ) ) :
 	class WP_Locale {
 		/**
@@ -108,7 +108,7 @@ if( ! class_exists( 'WP_Locale' ) ) :
 		 * Default is 'words'.
 		 *
 		 * @since 6.2.0
-		 * @var string
+		 * @var string|null
 		 */
 		public $word_count_type;
 	
@@ -254,6 +254,8 @@ if( ! class_exists( 'WP_Locale' ) ) :
 		 *
 		 * @param int $weekday_number 0 for Sunday through 6 Saturday.
 		 * @return string Full translated weekday.
+		 *
+		 * @phpstan-param int<0, 6> $weekday_number
 		 */
 		public function get_weekday( $weekday_number ) {
 			return $this->weekday[ $weekday_number ];
@@ -345,6 +347,8 @@ if( ! class_exists( 'WP_Locale' ) ) :
 		 *
 		 * @param string|int $month_number '01' through '12'.
 		 * @return string Translated genitive month name.
+		 *
+		 * @phpstan-param int<1, 12>|'1'|'2'|'3'|'4'|'5'|'6'|'7'|'8'|'9'|'10'|'11'|'12'|'01'|'02'|'03'|'04'|'05'|'06'|'07'|'08'|'09' $month_number
 		 */
 		public function get_month_genitive( $month_number ) {
 			return $this->month_genitive[ zeroise( $month_number, 2 ) ];
@@ -359,6 +363,8 @@ if( ! class_exists( 'WP_Locale' ) ) :
 		 *
 		 * @param string $meridiem Either 'am', 'pm', 'AM', or 'PM'. Not translated version.
 		 * @return string Translated version
+		 *
+		 * @phpstan-param 'am'|'pm'|'AM'|'PM' $meridiem
 		 */
 		public function get_meridiem( $meridiem ) {
 			return $this->meridiem[ $meridiem ];
@@ -432,6 +438,8 @@ if( ! class_exists( 'WP_Locale' ) ) :
 		 *
 		 * @return string Localized word count type. Possible values are `characters_excluding_spaces`,
 		 *                `characters_including_spaces`, or `words`. Defaults to `words`.
+		 *
+		 * @phpstan-return 'characters_excluding_spaces'|'characters_including_spaces'|'words'
 		 */
 		public function get_word_count_type() {
 	

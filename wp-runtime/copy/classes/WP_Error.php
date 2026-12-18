@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-error.php (WP 7.1.2)
+// wp-includes/class-wp-error.php (WP 7.2)
 if( ! class_exists( 'WP_Error' ) ) :
 	class WP_Error {
 		/**
@@ -22,7 +22,7 @@ if( ! class_exists( 'WP_Error' ) ) :
 		public $error_data = array();
 	
 		/**
-		 * Stores previously added data added for error codes, oldest-to-newest by code.
+		 * Stores previously added data for error codes, oldest-to-newest by code.
 		 *
 		 * @since 5.6.0
 		 * @var array<int|string, mixed[]>

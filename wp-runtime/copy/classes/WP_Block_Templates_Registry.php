@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-block-templates-registry.php (WP 7.1.2)
+// wp-includes/class-wp-block-templates-registry.php (WP 7.2)
 if( ! class_exists( 'WP_Block_Templates_Registry' ) ) :
 	class WP_Block_Templates_Registry {
 		/**
@@ -29,6 +29,8 @@ if( ! class_exists( 'WP_Block_Templates_Registry' ) ) :
 		 * @param string $template_name Template name including namespace.
 		 * @param array  $args          Optional. Array of template arguments.
 		 * @return WP_Block_Template|WP_Error The registered template on success, or WP_Error on failure.
+		 *
+		 * @phpstan-param lowercase-string&non-falsy-string $template_name
 		 */
 		public function register( $template_name, $args = array() ) {
 	
@@ -235,9 +237,7 @@ if( ! class_exists( 'WP_Block_Templates_Registry' ) ) :
 		 * @return WP_Block_Templates_Registry The main instance.
 		 */
 		public static function get_instance() {
-			if ( null === self::$instance ) {
-				self::$instance = new self();
-			}
+			self::$instance ??= new self();
 	
 			return self::$instance;
 		}

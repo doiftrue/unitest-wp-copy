@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/compat-utf8.php (WP 7.1.2)
+// wp-includes/compat-utf8.php (WP 7.2)
 if( ! function_exists( '_wp_scan_utf8' ) ) :
 	function _wp_scan_utf8( string $bytes, int &$at, int &$invalid_length, ?int $max_bytes = null, ?int $max_code_points = null, ?bool &$has_noncharacters = null ): int {
 		$byte_length       = strlen( $bytes );
@@ -80,7 +80,7 @@ if( ! function_exists( '_wp_scan_utf8' ) ) :
 			 *  │ U+100000..U+10FFFF  │ F4         │ 80..8F       │ 80..BF      │ 80..BF       │
 			 *  ╰─────────────────────┴────────────┴──────────────┴─────────────┴──────────────╯
 			 *
-			 * @see https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/#G27506
+			 * @link https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/#G27506
 			 */
 	
 			// Valid two-byte code points.
@@ -157,7 +157,7 @@ if( ! function_exists( '_wp_scan_utf8' ) ) :
 			 * > Furthermore, this practice can be defined consistently for better
 			 * > interoperability between different implementations of conversion.
 			 *
-			 * @see https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-5/#G40630
+			 * @link https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-5/#G40630
 			 */
 			invalid_utf8:
 			$at             = $i;
@@ -205,7 +205,7 @@ if( ! function_exists( '_wp_scan_utf8' ) ) :
 	}
 endif;
 
-// wp-includes/compat-utf8.php (WP 7.1.2)
+// wp-includes/compat-utf8.php (WP 7.2)
 if( ! function_exists( '_wp_is_valid_utf8_fallback' ) ) :
 	function _wp_is_valid_utf8_fallback( string $bytes ): bool {
 		$bytes_length = strlen( $bytes );
@@ -222,7 +222,7 @@ if( ! function_exists( '_wp_is_valid_utf8_fallback' ) ) :
 	}
 endif;
 
-// wp-includes/compat-utf8.php (WP 7.1.2)
+// wp-includes/compat-utf8.php (WP 7.2)
 if( ! function_exists( '_wp_scrub_utf8_fallback' ) ) :
 	function _wp_scrub_utf8_fallback( string $bytes ): string {
 		$bytes_length   = strlen( $bytes );
@@ -253,7 +253,7 @@ if( ! function_exists( '_wp_scrub_utf8_fallback' ) ) :
 	}
 endif;
 
-// wp-includes/compat-utf8.php (WP 7.1.2)
+// wp-includes/compat-utf8.php (WP 7.2)
 if( ! function_exists( '_wp_utf8_codepoint_count' ) ) :
 	function _wp_utf8_codepoint_count( string $text, ?int $byte_offset = 0, ?int $max_byte_length = PHP_INT_MAX ): int {
 		if ( $byte_offset < 0 ) {
@@ -276,7 +276,7 @@ if( ! function_exists( '_wp_utf8_codepoint_count' ) ) :
 	}
 endif;
 
-// wp-includes/compat-utf8.php (WP 7.1.2)
+// wp-includes/compat-utf8.php (WP 7.2)
 if( ! function_exists( '_wp_utf8_codepoint_span' ) ) :
 	function _wp_utf8_codepoint_span( string $text, int $byte_offset, int $max_code_points, ?int &$found_code_points = 0 ): int {
 		$was_at            = $byte_offset;
@@ -301,7 +301,7 @@ if( ! function_exists( '_wp_utf8_codepoint_span' ) ) :
 	}
 endif;
 
-// wp-includes/compat-utf8.php (WP 7.1.2)
+// wp-includes/compat-utf8.php (WP 7.2)
 if( ! function_exists( '_wp_has_noncharacters_fallback' ) ) :
 	function _wp_has_noncharacters_fallback( string $text ): bool {
 		_deprecated_function( __FUNCTION__, '7.1.0' );
@@ -310,7 +310,7 @@ if( ! function_exists( '_wp_has_noncharacters_fallback' ) ) :
 	}
 endif;
 
-// wp-includes/compat-utf8.php (WP 7.1.2)
+// wp-includes/compat-utf8.php (WP 7.2)
 if( ! function_exists( '_wp_utf8_encode_fallback' ) ) :
 	function _wp_utf8_encode_fallback( $iso_8859_1_text ) {
 		$iso_8859_1_text = (string) $iso_8859_1_text;
@@ -355,7 +355,7 @@ if( ! function_exists( '_wp_utf8_encode_fallback' ) ) :
 	}
 endif;
 
-// wp-includes/compat-utf8.php (WP 7.1.2)
+// wp-includes/compat-utf8.php (WP 7.2)
 if( ! function_exists( '_wp_utf8_decode_fallback' ) ) :
 	function _wp_utf8_decode_fallback( $utf8_text ) {
 		$utf8_text       = (string) $utf8_text;

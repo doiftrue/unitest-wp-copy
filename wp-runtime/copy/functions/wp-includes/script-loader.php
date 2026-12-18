@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/script-loader.php (WP 7.1.2)
+// wp-includes/script-loader.php (WP 7.2)
 if( ! function_exists( 'wp_js_dataset_name' ) ) :
 	function wp_js_dataset_name( string $html_attribute_name ): ?string {
 		if ( 0 !== substr_compare( $html_attribute_name, 'data-', 0, 5, true ) ) {
@@ -25,7 +25,7 @@ if( ! function_exists( 'wp_js_dataset_name' ) ) :
 		 * > U+002D HYPHEN-MINUS character (-) and replace the character that
 		 * > followed it by the same character converted to ASCII uppercase.
 		 *
-		 * @see https://html.spec.whatwg.org/#concept-domstringmap-pairs
+		 * @link https://html.spec.whatwg.org/#concept-domstringmap-pairs
 		 */
 		$custom_name = '';
 		$at          = 5;
@@ -58,7 +58,7 @@ if( ! function_exists( 'wp_js_dataset_name' ) ) :
 	}
 endif;
 
-// wp-includes/script-loader.php (WP 7.1.2)
+// wp-includes/script-loader.php (WP 7.2)
 if( ! function_exists( 'wp_html_custom_data_attribute_name' ) ) :
 	function wp_html_custom_data_attribute_name( string $js_dataset_name ): ?string {
 		$end = strlen( $js_dataset_name );
@@ -100,7 +100,7 @@ if( ! function_exists( 'wp_html_custom_data_attribute_name' ) ) :
 	}
 endif;
 
-// wp-includes/script-loader.php (WP 7.1.2)
+// wp-includes/script-loader.php (WP 7.2)
 if( ! function_exists( 'wp_remove_surrounding_empty_script_tags' ) ) :
 	function wp_remove_surrounding_empty_script_tags( $contents ) {
 		$contents = trim( $contents );
@@ -130,7 +130,7 @@ if( ! function_exists( 'wp_remove_surrounding_empty_script_tags' ) ) :
 	}
 endif;
 
-// wp-includes/script-loader.php (WP 7.1.2)
+// wp-includes/script-loader.php (WP 7.2)
 if( ! function_exists( 'wp_filter_out_block_nodes' ) ) :
 	function wp_filter_out_block_nodes( $nodes ) {
 		return array_filter(
@@ -143,7 +143,7 @@ if( ! function_exists( 'wp_filter_out_block_nodes' ) ) :
 	}
 endif;
 
-// wp-includes/script-loader.php (WP 7.1.2)
+// wp-includes/script-loader.php (WP 7.2)
 if( ! function_exists( '_wp_normalize_relative_css_links' ) ) :
 	function _wp_normalize_relative_css_links( $css, $stylesheet_url ) {
 		return preg_replace_callback(
@@ -176,7 +176,7 @@ if( ! function_exists( '_wp_normalize_relative_css_links' ) ) :
 	}
 endif;
 
-// wp-includes/script-loader.php (WP 7.1.2)
+// wp-includes/script-loader.php (WP 7.2)
 if( ! function_exists( 'wp_get_script_tag' ) ) :
 	function wp_get_script_tag( $attributes ) {
 		/**
@@ -218,20 +218,26 @@ if( ! function_exists( 'wp_get_script_tag' ) ) :
 	}
 endif;
 
-// wp-includes/script-loader.php (WP 7.1.2)
+// wp-includes/script-loader.php (WP 7.2)
 if( ! function_exists( 'wp_print_script_tag' ) ) :
 	function wp_print_script_tag( $attributes ) {
 		echo wp_get_script_tag( $attributes );
 	}
 endif;
 
-// wp-includes/script-loader.php (WP 7.1.2)
+// wp-includes/script-loader.php (WP 7.2)
 if( ! function_exists( 'wp_get_inline_script_tag' ) ) :
 	function wp_get_inline_script_tag( $data, $attributes = array() ) {
 		$data = "\n" . trim( $data, "\n\r " ) . "\n";
 	
 		/**
 		 * Filters attributes to be added to a script tag.
+		 *
+		 * Escaping and normalization can make the text a browser parses from the printed tag differ
+		 * from `$data`. A callback that needs that text, such as one computing a CSP hash, can set
+		 * `$data` as the modifiable text of a SCRIPT tag in a `WP_HTML_Tag_Processor` with the
+		 * filtered attributes applied and then read {@see WP_HTML_Tag_Processor::get_modifiable_text()},
+		 * at a late priority so that the attributes are final.
 		 *
 		 * @since 5.7.0
 		 *
@@ -275,14 +281,14 @@ if( ! function_exists( 'wp_get_inline_script_tag' ) ) :
 	}
 endif;
 
-// wp-includes/script-loader.php (WP 7.1.2)
+// wp-includes/script-loader.php (WP 7.2)
 if( ! function_exists( 'wp_print_inline_script_tag' ) ) :
 	function wp_print_inline_script_tag( $data, $attributes = array() ) {
 		echo wp_get_inline_script_tag( $data, $attributes );
 	}
 endif;
 
-// wp-includes/script-loader.php (WP 7.1.2)
+// wp-includes/script-loader.php (WP 7.2)
 if( ! function_exists( 'wp_prototype_before_jquery' ) ) :
 	function wp_prototype_before_jquery( $js_array ) {
 		$prototype = array_search( 'prototype', $js_array, true );
@@ -306,40 +312,6 @@ if( ! function_exists( 'wp_prototype_before_jquery' ) ) :
 		array_splice( $js_array, $jquery, 0, 'prototype' );
 	
 		return $js_array;
-	}
-endif;
-
-// wp-includes/script-loader.php (WP 7.1.2)
-if( ! function_exists( '_print_scripts' ) ) :
-	function _print_scripts() {
-		global $wp_scripts, $compress_scripts;
-	
-		$zip = $compress_scripts ? 1 : 0;
-		if ( $zip && defined( 'ENFORCE_GZIP' ) && ENFORCE_GZIP ) {
-			$zip = 'gzip';
-		}
-	
-		$concat = trim( $wp_scripts->concat, ', ' );
-	
-		if ( $concat ) {
-			if ( ! empty( $wp_scripts->print_code ) ) {
-				wp_print_inline_script_tag( $wp_scripts->print_code . "\n//# sourceURL=" . rawurlencode( 'js-inline-concat-' . $concat ) );
-			}
-	
-			$concat       = str_split( $concat, 128 );
-			$concatenated = '';
-	
-			foreach ( $concat as $key => $chunk ) {
-				$concatenated .= "&load%5Bchunk_{$key}%5D={$chunk}";
-			}
-	
-			$src = $wp_scripts->base_url . "/wp-admin/load-scripts.php?c={$zip}" . $concatenated . '&ver=' . $wp_scripts->default_version;
-			wp_print_script_tag( array( 'src' => $src ) );
-		}
-	
-		if ( ! empty( $wp_scripts->print_html ) ) {
-			echo $wp_scripts->print_html;
-		}
 	}
 endif;
 

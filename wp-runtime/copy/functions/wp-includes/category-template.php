@@ -2,28 +2,28 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/category-template.php (WP 7.1.2)
+// wp-includes/category-template.php (WP 7.2)
 if( ! function_exists( '_wp_object_name_sort_cb' ) ) :
 	function _wp_object_name_sort_cb( $a, $b ) {
 		return strnatcasecmp( $a->name, $b->name );
 	}
 endif;
 
-// wp-includes/category-template.php (WP 7.1.2)
+// wp-includes/category-template.php (WP 7.2)
 if( ! function_exists( '_wp_object_count_sort_cb' ) ) :
 	function _wp_object_count_sort_cb( $a, $b ) {
 		return ( $a->count - $b->count );
 	}
 endif;
 
-// wp-includes/category-template.php (WP 7.1.2)
+// wp-includes/category-template.php (WP 7.2)
 if( ! function_exists( 'default_topic_count_scale' ) ) :
 	function default_topic_count_scale( $count ) {
 		return (int) round( log10( $count + 1 ) * 100 );
 	}
 endif;
 
-// wp-includes/category-template.php (WP 7.1.2)
+// wp-includes/category-template.php (WP 7.2)
 if( ! function_exists( 'wp_generate_tag_cloud' ) ) :
 	function wp_generate_tag_cloud( $tags, $args = '' ) {
 		$defaults = array(
@@ -65,7 +65,7 @@ if( ! function_exists( 'wp_generate_tag_cloud' ) ) :
 		} elseif ( isset( $args['single_text'] ) && isset( $args['multiple_text'] ) ) {
 			// If no callback exists, look for the old-style single_text and multiple_text arguments.
 			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralSingular,WordPress.WP.I18n.NonSingularStringLiteralPlural
-			$translate_nooped_plural = _n_noop( $args['single_text'], $args['multiple_text'] );
+			$translate_nooped_plural = _n_noop( $args['single_text'], $args['multiple_text'] ); // @phpstan-ignore argument.type, argument.type (These are runtime values, so there is nothing to extract for translation.)
 		} else {
 			// This is the default for when no callback, plural, or argument is passed in.
 			/* translators: %s: Number of items (tags). */
@@ -139,7 +139,7 @@ if( ! function_exists( 'wp_generate_tag_cloud' ) ) :
 		 * - when the tag count is displayed (for example when users check the checkbox in the
 		 *   Tag Cloud widget), regardless of the tags font size
 		 */
-		if ( $args['show_count'] || 0 !== $font_spread ) {
+		if ( $args['show_count'] || $font_spread > 0 ) {
 			$aria_label = true;
 		}
 	

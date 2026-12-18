@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-hook.php (WP 7.1.2)
+// wp-includes/class-wp-hook.php (WP 7.2)
 if( ! class_exists( 'WP_Hook' ) ) :
 	class WP_Hook implements Iterator, ArrayAccess {
 	
@@ -181,6 +181,7 @@ if( ! class_exists( 'WP_Hook' ) ) :
 		 *                                         a callback that may or may not exist.
 		 * @param int                   $priority  The exact priority used when adding the original filter callback.
 		 * @return bool Whether the callback existed before it was removed.
+		 * @phpstan-param callable|string|array{0: string|object, 1: string} $callback
 		 */
 		public function remove_filter( $hook_name, $callback, $priority ) {
 			if ( null === $priority ) {
@@ -228,13 +229,21 @@ if( ! class_exists( 'WP_Hook' ) ) :
 		 *                  of that hook is returned, or false if the function is not attached.
 		 *                  If `$callback` and `$priority` are both provided, a boolean is returned
 		 *                  for whether the specific function is registered at that priority.
+		 * @phpstan-param callable|string|array{0: string|object, 1: string}|false $callback
+		 * @phpstan-return (
+		 *     $callback is false
+		 *         ? bool
+		 *         : ( $priority is int
+		 *             ? bool
+		 *             : false|int )
+		 * )
 		 */
 		public function has_filter( $hook_name = '', $callback = false, $priority = false ) {
 			if ( false === $callback ) {
 				return $this->has_filters();
 			}
 	
-			$function_key = _wp_filter_build_unique_id( $hook_name, $callback, false );
+			$function_key = _wp_filter_build_unique_id( $hook_name, $callback, is_int( $priority ) ? $priority : 10 );
 	
 			if ( ! $function_key ) {
 				return false;
@@ -300,9 +309,11 @@ if( ! class_exists( 'WP_Hook' ) ) :
 		 *
 		 * @since 4.7.0
 		 *
-		 * @param mixed $value The value to filter.
-		 * @param array $args  Additional parameters to pass to the callback functions.
-		 *                     This array is expected to include $value at index 0.
+		 * @param mixed       $value The value to filter.
+		 * @param list<mixed> $args  Additional parameters to pass to the callback functions.
+		 *                           When filtering, this array is expected to include $value
+		 *                           at index 0. When called for an action by WP_Hook::do_action(),
+		 *                           it contains only the action arguments.
 		 * @return mixed The filtered value after all hooked functions are applied to it.
 		 */
 		public function apply_filters( $value, $args ) {
@@ -317,9 +328,14 @@ if( ! class_exists( 'WP_Hook' ) ) :
 			$num_args = count( $args );
 	
 			do {
-				$this->current_priority[ $nesting_level ] = current( $this->iterations[ $nesting_level ] );
+				$priority = current( $this->iterations[ $nesting_level ] );
 	
-				$priority = $this->current_priority[ $nesting_level ];
+				if ( false === $priority ) {
+					// This is not expected to occur since the hook is known to have callbacks at one or more priorities.
+					break;
+				}
+	
+				$this->current_priority[ $nesting_level ] = $priority;
 	
 				foreach ( $this->callbacks[ $priority ] as $the_ ) {
 					if ( ! $this->doing_action ) {
@@ -350,7 +366,7 @@ if( ! class_exists( 'WP_Hook' ) ) :
 		 *
 		 * @since 4.7.0
 		 *
-		 * @param array $args Parameters to pass to the callback functions.
+		 * @param list<mixed> $args Parameters to pass to the callback functions.
 		 */
 		public function do_action( $args ) {
 			$this->doing_action = true;
@@ -367,7 +383,7 @@ if( ! class_exists( 'WP_Hook' ) ) :
 		 *
 		 * @since 4.7.0
 		 *
-		 * @param array $args Arguments to pass to the hook callbacks. Passed by reference.
+		 * @param list<mixed> $args Arguments to pass to the hook callbacks. Passed by reference.
 		 */
 		public function do_all_hook( &$args ) {
 			$nesting_level                      = $this->nesting_level++;
@@ -497,7 +513,7 @@ if( ! class_exists( 'WP_Hook' ) ) :
 		 * @link https://www.php.net/manual/en/arrayaccess.offsetset.php
 		 *
 		 * @param int|null $offset The offset to assign the value to.
-		 * @param array    $value The value to set.
+		 * @param array    $value  The value to set.
 		 * @phpstan-param array<non-decimal-int-string, Hook_Callback> $value
 		 */
 		#[ReturnTypeWillChange]
