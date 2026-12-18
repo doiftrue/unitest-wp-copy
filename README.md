@@ -184,6 +184,7 @@ Use the package line that matches your WP version:
 
 | WordPress line | Composer constraint              |
 |----------------|----------------------------------|
+| 7.2            | `doiftrue/unitest-wp-copy:7.2.*` |
 | 7.1            | `doiftrue/unitest-wp-copy:7.1.*` |
 | 7.0            | `doiftrue/unitest-wp-copy:7.0.*` |
 | 6.9            | `doiftrue/unitest-wp-copy:6.9.*` |
@@ -418,6 +419,9 @@ This project uses `doiftrue/unitest-wp-copy` with `WP_Mock` for PHPUnit tests.
 Before writing or changing tests:
 
 1. Read `vendor/doiftrue/unitest-wp-copy/README.md` to understand the test runtime.
-2. Check `vendor/doiftrue/unitest-wp-copy/SYMBOLS-INFO.md` for the WordPress functions and classes available in the runtime. Its first section lists runtime-adapted classes (like `\Unitest_WP_Copy\wpdb__Runtime`) with their public methods — use or extend them instead of WP_Mock.
+2. Check `vendor/doiftrue/unitest-wp-copy/SYMBOLS-INFO.md` for the WordPress
+   functions and classes available in the runtime. Its first section lists
+   runtime-adapted classes (like `\Unitest_WP_Copy\wpdb__Runtime`) with their
+   public methods — use or extend them instead of WP_Mock.
 3. Use `WP_Mock` when a runtime function listed as mockable needs to be mocked.
 ```
