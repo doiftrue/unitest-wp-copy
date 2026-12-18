@@ -56,6 +56,19 @@ if ( ! defined( 'CUSTOM_TAGS' ) ) {
 // (e.g. if using namespaces / autoload in the current PHP environment).
 global $allowedposttags, $allowedtags, $allowedentitynames, $allowedxmlentitynames;
 
+/**
+ * Indicates which implementation of {@see \wp_kses()} is running.
+ *
+ * Nominally `legacy` unless temporarily-switched for {@see \wp_sanitize_html_kses()}.
+ * It’s safe to latch this into `legacy`.
+ *
+ * @global 'legacy'|'html-api' $wp_kses_operating_mode
+ *
+ * @since 7.2.0
+ */
+global $wp_kses_operating_mode;
+$wp_kses_operating_mode = 'legacy';
+
 if ( ! CUSTOM_TAGS ) {
 	/**
 	 * KSES global for default allowable HTML tags.
@@ -948,11 +961,16 @@ if ( ! CUSTOM_TAGS ) {
  * @see wp_kses_post() for specifically filtering post content and fields.
  * @see wp_allowed_protocols() for the default allowed protocols in link URLs.
  *
+ * @see 'wp_kses_force_legacy_parser' to opt-out of the new HTML-API-based implementation.
+ *
  * @since 1.0.0
+ * @since 7.2.0 Rewritten with the HTML API for more reliable parsing.
+ *
+ * @global string $wp_kses_operating_mode
  *
  * @param string         $content           Text content to filter.
  * @param array[]|string $allowed_html      An array of allowed HTML elements and attributes,
- *                                          or a context name such as 'post'. See wp_kses_allowed_html()
+ *                                          or a context name such as 'post'. {@see wp_kses_allowed_html()}
  *                                          for the list of accepted context names.
  * @param string[]       $allowed_protocols Optional. Array of allowed URL protocols.
  *                                          Defaults to the result of wp_allowed_protocols().

@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/rest-api/class-wp-rest-request.php (WP 7.1.2)
+// wp-includes/rest-api/class-wp-rest-request.php (WP 7.2)
 if( ! class_exists( 'WP_REST_Request' ) ) :
 	class WP_REST_Request implements ArrayAccess {
 	
@@ -11,6 +11,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 * @var string
+		 * @phpstan-var uppercase-string
 		 */
 		protected $method = '';
 	
@@ -21,7 +22,8 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 * superglobals when being created from the global scope.
 		 *
 		 * @since 4.4.0
-		 * @var array Contains GET, POST and FILES keys mapping to arrays of data.
+		 * @var array<string, mixed> Contains GET, POST and FILES keys mapping to arrays of data.
+		 * @phpstan-var Params
 		 */
 		protected $params;
 	
@@ -29,7 +31,8 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 * HTTP headers for the request.
 		 *
 		 * @since 4.4.0
-		 * @var array Map of key to value. Key is always lowercase, as per HTTP specification.
+		 * @var array<string, string[]> Map of key to list of values. Key is always lowercase, as per HTTP specification.
+		 * @phpstan-var array<lowercase-string, string[]>
 		 */
 		protected $headers = array();
 	
@@ -37,7 +40,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 * Body data.
 		 *
 		 * @since 4.4.0
-		 * @var string Binary data from the request.
+		 * @var string|null Binary data from the request, or null if no body has been set.
 		 */
 		protected $body = null;
 	
@@ -56,7 +59,8 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 * containing the callback as well as the valid methods for the route.
 		 *
 		 * @since 4.4.0
-		 * @var array Attributes for the request.
+		 * @var array<string, mixed> Attributes for the request.
+		 * @phpstan-var Attributes
 		 */
 		protected $attributes = array();
 	
@@ -83,9 +87,11 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param string $method     Optional. Request method. Default empty.
-		 * @param string $route      Optional. Request route. Default empty.
-		 * @param array  $attributes Optional. Request attributes. Default empty array.
+		 * @param string               $method     Optional. Request method. Default empty.
+		 * @param string               $route      Optional. Request route. Default empty.
+		 * @param array<string, mixed> $attributes Optional. Request attributes. Default empty array.
+		 *
+		 * @phpstan-param Attributes $attributes
 		 */
 		public function __construct( $method = '', $route = '', $attributes = array() ) {
 			$this->params = array(
@@ -111,6 +117,8 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 * @since 4.4.0
 		 *
 		 * @return string HTTP method.
+		 *
+		 * @phpstan-return uppercase-string
 		 */
 		public function get_method() {
 			return $this->method;
@@ -132,7 +140,9 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array Map of key to value. Key is always lowercase, as per HTTP specification.
+		 * @return array<string, string[]> Map of key to list of values. Key is always lowercase, as per HTTP specification.
+		 *
+		 * @phpstan-return array<lowercase-string, string[]>
 		 */
 		public function get_headers() {
 			return $this->headers;
@@ -167,6 +177,8 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @param string $key Header name.
 		 * @return string Canonicalized name.
+		 *
+		 * @phpstan-return lowercase-string
 		 */
 		public static function canonicalize_header_name( $key ) {
 			$key = strtolower( $key );
@@ -188,7 +200,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 * @return string|null String value if set, null otherwise.
 		 */
 		public function get_header( $key ) {
-			$key = $this->canonicalize_header_name( $key );
+			$key = static::canonicalize_header_name( $key );
 	
 			if ( ! isset( $this->headers[ $key ] ) ) {
 				return null;
@@ -203,10 +215,10 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 * @since 4.4.0
 		 *
 		 * @param string $key Header name, will be canonicalized to lowercase.
-		 * @return array|null List of string values if set, null otherwise.
+		 * @return string[]|null List of string values if set, null otherwise.
 		 */
 		public function get_header_as_array( $key ) {
-			$key = $this->canonicalize_header_name( $key );
+			$key = static::canonicalize_header_name( $key );
 	
 			if ( ! isset( $this->headers[ $key ] ) ) {
 				return null;
@@ -220,11 +232,11 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param string $key   Header name.
-		 * @param string $value Header value, or list of values.
+		 * @param string          $key   Header name.
+		 * @param string|string[] $value Header value, or list of values.
 		 */
 		public function set_header( $key, $value ) {
-			$key   = $this->canonicalize_header_name( $key );
+			$key   = static::canonicalize_header_name( $key );
 			$value = (array) $value;
 	
 			$this->headers[ $key ] = $value;
@@ -235,18 +247,14 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param string $key   Header name.
-		 * @param string $value Header value, or list of values.
+		 * @param string          $key   Header name.
+		 * @param string|string[] $value Header value, or list of values.
 		 */
 		public function add_header( $key, $value ) {
-			$key   = $this->canonicalize_header_name( $key );
+			$key   = static::canonicalize_header_name( $key );
 			$value = (array) $value;
 	
-			if ( ! isset( $this->headers[ $key ] ) ) {
-				$this->headers[ $key ] = array();
-			}
-	
-			$this->headers[ $key ] = array_merge( $this->headers[ $key ], $value );
+			$this->headers[ $key ] = array_merge( $this->headers[ $key ] ?? array(), $value );
 		}
 	
 		/**
@@ -257,7 +265,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 * @param string $key Header name.
 		 */
 		public function remove_header( $key ) {
-			$key = $this->canonicalize_header_name( $key );
+			$key = static::canonicalize_header_name( $key );
 			unset( $this->headers[ $key ] );
 		}
 	
@@ -266,8 +274,8 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param array $headers  Map of header name to value.
-		 * @param bool  $override If true, replace the request's headers. Otherwise, merge with existing.
+		 * @param array<string, string|string[]> $headers  Map of header name to value, or list of values.
+		 * @param bool                           $override If true, replace the request's headers. Otherwise, merge with existing.
 		 */
 		public function set_headers( $headers, $override = true ) {
 			if ( true === $override ) {
@@ -284,9 +292,16 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array|null Map containing 'value' and 'parameters' keys
-		 *                    or null when no valid Content-Type header was
-		 *                    available.
+		 * @return array|null {
+		 *     The parsed Content-Type header, or null when no valid Content-Type
+		 *     header was available.
+		 *
+		 *     @type string $value      Media type, lowercased, such as `application/json`.
+		 *     @type string $type       Top-level type, such as `application`.
+		 *     @type string $subtype    Subtype, such as `json`.
+		 *     @type string $parameters Parameters following the media type, such as
+		 *                              `charset=UTF-8`. Empty string if none.
+		 * }
 		 */
 		public function get_content_type() {
 			$value = $this->get_header( 'Content-Type' );
@@ -334,6 +349,8 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 * @since 4.4.0
 		 *
 		 * @return string[] Array of types to check, in order of priority.
+		 *
+		 * @phpstan-return list<Parameter_Type>
 		 */
 		protected function get_parameter_order() {
 			$order = array();
@@ -370,6 +387,8 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 			 *
 			 * @param string[]        $order   Array of types to check, in order of priority.
 			 * @param WP_REST_Request $request The request object.
+			 *
+			 * @phpstan-param list<Parameter_Type> $order
 			 */
 			return apply_filters( 'rest_request_parameter_order', $order, $this );
 		}
@@ -454,7 +473,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array Map of key to value.
+		 * @return array<mixed> Map of key to value.
 		 */
 		public function get_params() {
 			$order = $this->get_parameter_order();
@@ -486,7 +505,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array Parameter map of key to value.
+		 * @return array<string, mixed> Parameter map of key to value.
 		 */
 		public function get_url_params() {
 			return $this->params['URL'];
@@ -499,7 +518,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param array $params Parameter map of key to value.
+		 * @param array<string, mixed> $params Parameter map of key to value.
 		 */
 		public function set_url_params( $params ) {
 			$this->params['URL'] = $params;
@@ -512,7 +531,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array Parameter map of key to value.
+		 * @return array<mixed> Parameter map of key to value.
 		 */
 		public function get_query_params() {
 			return $this->params['GET'];
@@ -525,7 +544,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param array $params Parameter map of key to value.
+		 * @param array<mixed> $params Parameter map of key to value.
 		 */
 		public function set_query_params( $params ) {
 			$this->params['GET'] = $params;
@@ -538,7 +557,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array Parameter map of key to value.
+		 * @return array<mixed> Parameter map of key to value.
 		 */
 		public function get_body_params() {
 			return $this->params['POST'];
@@ -551,7 +570,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param array $params Parameter map of key to value.
+		 * @param array<mixed> $params Parameter map of key to value.
 		 */
 		public function set_body_params( $params ) {
 			$this->params['POST'] = $params;
@@ -564,16 +583,9 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array Parameter map of key to value.
+		 * @return array<string, array<string, mixed>> Parameter map of key to value.
 		 *
-		 * @phpstan-return array<string, array{
-		 *                                   name: non-empty-string,
-		 *                                   type: non-empty-string,
-		 *                                   size: non-negative-int,
-		 *                                   tmp_name: non-empty-string,
-		 *                                   error: int<0, 8>,
-		 *                                   full_path?: non-empty-string,
-		 *                               }>
+		 * @phpstan-return array<string, File_Param>
 		 */
 		public function get_file_params() {
 			return $this->params['FILES'];
@@ -586,16 +598,9 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param array $params Parameter map of key to value.
+		 * @param array<string, array<string, mixed>> $params Parameter map of key to value.
 		 *
-		 * @phpstan-param array<string, array{
-		 *                                  name: non-empty-string,
-		 *                                  type: non-empty-string,
-		 *                                  size: non-negative-int,
-		 *                                  tmp_name: non-empty-string,
-		 *                                  error: int<0, 8>,
-		 *                                  full_path?: non-empty-string,
-		 *                              }> $params
+		 * @phpstan-param array<string, File_Param> $params
 		 */
 		public function set_file_params( $params ) {
 			$this->params['FILES'] = $params;
@@ -608,7 +613,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array Parameter map of key to value.
+		 * @return array<string, mixed> Parameter map of key to value.
 		 */
 		public function get_default_params() {
 			return $this->params['defaults'];
@@ -621,7 +626,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param array $params Parameter map of key to value.
+		 * @param array<string, mixed> $params Parameter map of key to value.
 		 */
 		public function set_default_params( $params ) {
 			$this->params['defaults'] = $params;
@@ -632,7 +637,7 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return string Binary data from the request body.
+		 * @return string|null Binary data from the request body, or null if no body has been set.
 		 */
 		public function get_body() {
 			return $this->body;
@@ -659,7 +664,9 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array Parameter map of key to value.
+		 * @return array<mixed>|string|int|float|bool|null Parameter map of key to value, or null if the request
+		 *                                                 has no valid JSON body. A JSON body that is not an
+		 *                                                 object or array decodes to the scalar it contains.
 		 */
 		public function get_json_params() {
 			// Ensure the parameters have been parsed out.
@@ -780,7 +787,9 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array Attributes for the request.
+		 * @return array<string, mixed> Attributes for the request.
+		 *
+		 * @phpstan-return Attributes
 		 */
 		public function get_attributes() {
 			return $this->attributes;
@@ -791,7 +800,9 @@ if( ! class_exists( 'WP_REST_Request' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param array $attributes Attributes for the request.
+		 * @param array<string, mixed> $attributes Attributes for the request.
+		 *
+		 * @phpstan-param Attributes $attributes
 		 */
 		public function set_attributes( $attributes ) {
 			$this->attributes = $attributes;

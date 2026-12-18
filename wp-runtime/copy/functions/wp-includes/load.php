@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/load.php (WP 7.1.2)
+// wp-includes/load.php (WP 7.2)
 if( ! function_exists( 'wp_is_development_mode' ) ) :
 	function wp_is_development_mode( $mode ) {
 		$current_mode = wp_get_development_mode();
@@ -20,20 +20,20 @@ if( ! function_exists( 'wp_is_development_mode' ) ) :
 	}
 endif;
 
-// wp-includes/load.php (WP 7.1.2)
+// wp-includes/load.php (WP 7.2)
 if( ! function_exists( 'wp_is_json_media_type' ) ) :
 	function wp_is_json_media_type( $media_type ) {
 		static $cache = array();
 	
 		if ( ! isset( $cache[ $media_type ] ) ) {
-			$cache[ $media_type ] = (bool) preg_match( '/(^|\s|,)application\/([\w!#\$&-\^\.\+]+\+)?json(\+oembed)?($|\s|;|,)/i', $media_type );
+			$cache[ $media_type ] = (bool) preg_match( '/(^|\s|,)application\/([\w!#\$&\-\^\.\+]+\+)?json(\+oembed)?($|\s|;|,)/i', $media_type );
 		}
 	
 		return $cache[ $media_type ];
 	}
 endif;
 
-// wp-includes/load.php (WP 7.1.2)
+// wp-includes/load.php (WP 7.2)
 if( ! function_exists( 'wp_is_ini_value_changeable' ) ) :
 	function wp_is_ini_value_changeable( $setting ) {
 		static $ini_all;
@@ -61,14 +61,40 @@ if( ! function_exists( 'wp_is_ini_value_changeable' ) ) :
 	}
 endif;
 
-// wp-includes/load.php (WP 7.1.2)
+// wp-includes/load.php (WP 7.2)
 if( ! function_exists( 'absint' ) ) :
-	function absint( $maybeint ) {
-		return abs( (int) $maybeint );
+	function absint( $maybeint ): int {
+		if ( is_float( $maybeint ) ) {
+			if ( ! is_finite( $maybeint ) ) {
+				// Casting `NAN` or `INF` to int has produced `0` since PHP 7.0.
+				return 0;
+			}
+	
+			if ( $maybeint <= (float) PHP_INT_MIN || $maybeint >= (float) PHP_INT_MAX ) {
+				// Casting a float beyond the integer range is unreliable and warns as of PHP 8.5.
+				return PHP_INT_MAX;
+			}
+		}
+	
+		/*
+		 * Casting from an unknown type is the entire contract of this function, so this conversion is
+		 * deliberate: arrays, objects, and resources are converted exactly as PHP has always converted
+		 * them here, and narrowing the type first would change long-standing behavior. PHPStan flags
+		 * such casts for good reason, but that reasoning does not apply here; if the rule level is
+		 * ever raised to 9, the resulting `cast.int` error will need to be ignored or baselined.
+		 */
+		$maybeint = (int) $maybeint;
+	
+		if ( PHP_INT_MIN === $maybeint ) {
+			// `abs( PHP_INT_MIN )` overflows to a float, as `PHP_INT_MAX` is one less than `-PHP_INT_MIN`.
+			return PHP_INT_MAX;
+		}
+	
+		return abs( $maybeint );
 	}
 endif;
 
-// wp-includes/load.php (WP 7.1.2)
+// wp-includes/load.php (WP 7.2)
 if( ! function_exists( 'wp_convert_hr_to_bytes' ) ) :
 	function wp_convert_hr_to_bytes( $value ) {
 		$value = strtolower( trim( $value ) );
@@ -87,7 +113,7 @@ if( ! function_exists( 'wp_convert_hr_to_bytes' ) ) :
 	}
 endif;
 
-// wp-includes/load.php (WP 7.1.2)
+// wp-includes/load.php (WP 7.2)
 if( ! function_exists( 'is_wp_error' ) ) :
 	function is_wp_error( $thing ) {
 		$is_wp_error = ( $thing instanceof WP_Error );
@@ -107,7 +133,7 @@ if( ! function_exists( 'is_wp_error' ) ) :
 	}
 endif;
 
-// wp-includes/load.php (WP 7.1.2)
+// wp-includes/load.php (WP 7.2)
 if( ! function_exists( 'timer_start' ) ) :
 	function timer_start() {
 		global $timestart;

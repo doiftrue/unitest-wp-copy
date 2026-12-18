@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/pomo/translations.php (WP 7.1.2)
+// wp-includes/pomo/translations.php (WP 7.2)
 if( ! class_exists( 'Translations' ) ) :
 		class Translations {
 			/**
@@ -77,7 +77,7 @@ if( ! class_exists( 'Translations' ) ) :
 			 * @since 2.8.0
 			 *
 			 * @param string $header header name, without trailing :
-			 * @param string $value header value, without trailing \n
+			 * @param string $value  header value, without trailing \n
 			 */
 			public function set_header( $header, $value ) {
 				$this->headers[ $header ] = $value;

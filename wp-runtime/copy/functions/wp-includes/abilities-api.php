@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/abilities-api.php (WP 7.1.2)
+// wp-includes/abilities-api.php (WP 7.2)
 if( ! function_exists( '_wp_get_abilities_match_meta' ) ) :
 	function _wp_get_abilities_match_meta( array $meta, array $conditions ): bool {
 		foreach ( $conditions as $key => $value ) {
@@ -23,7 +23,7 @@ if( ! function_exists( '_wp_get_abilities_match_meta' ) ) :
 	}
 endif;
 
-// wp-includes/abilities-api.php (WP 7.1.2)
+// wp-includes/abilities-api.php (WP 7.2)
 if( ! function_exists( 'wp_register_ability' ) ) :
 	function wp_register_ability( string $name, array $args ): ?WP_Ability {
 		if ( ! doing_action( 'wp_abilities_api_init' ) ) {
@@ -49,7 +49,7 @@ if( ! function_exists( 'wp_register_ability' ) ) :
 	}
 endif;
 
-// wp-includes/abilities-api.php (WP 7.1.2)
+// wp-includes/abilities-api.php (WP 7.2)
 if( ! function_exists( 'wp_unregister_ability' ) ) :
 	function wp_unregister_ability( string $name ): ?WP_Ability {
 		$registry = WP_Abilities_Registry::get_instance();
@@ -61,7 +61,7 @@ if( ! function_exists( 'wp_unregister_ability' ) ) :
 	}
 endif;
 
-// wp-includes/abilities-api.php (WP 7.1.2)
+// wp-includes/abilities-api.php (WP 7.2)
 if( ! function_exists( 'wp_get_abilities' ) ) :
 	function wp_get_abilities( array $args = array() ): array {
 		$registry = WP_Abilities_Registry::get_instance();
@@ -71,11 +71,12 @@ if( ! function_exists( 'wp_get_abilities' ) ) :
 	
 		$abilities = $registry->get_all_registered();
 	
-		$category              = isset( $args['category'] ) && is_string( $args['category'] ) ? $args['category'] : '';
-		$namespace             = isset( $args['namespace'] ) && is_string( $args['namespace'] ) ? rtrim( $args['namespace'], '/' ) . '/' : '';
-		$meta                  = isset( $args['meta'] ) && is_array( $args['meta'] ) ? $args['meta'] : array();
-		$item_include_callback = isset( $args['item_include_callback'] ) && is_callable( $args['item_include_callback'] ) ? $args['item_include_callback'] : null;
-		$result_callback       = isset( $args['result_callback'] ) && is_callable( $args['result_callback'] ) ? $args['result_callback'] : null;
+		$category                  = isset( $args['category'] ) && is_string( $args['category'] ) ? $args['category'] : '';
+		$namespace                 = isset( $args['namespace'] ) && is_string( $args['namespace'] ) ? rtrim( $args['namespace'], '/' ) . '/' : '';
+		$meta                      = isset( $args['meta'] ) && is_array( $args['meta'] ) ? $args['meta'] : array();
+		$has_required_capabilities = ! empty( $args['has_required_capabilities'] );
+		$item_include_callback     = isset( $args['item_include_callback'] ) && is_callable( $args['item_include_callback'] ) ? $args['item_include_callback'] : null;
+		$result_callback           = isset( $args['result_callback'] ) && is_callable( $args['result_callback'] ) ? $args['result_callback'] : null;
 	
 		$matched = array();
 	
@@ -95,6 +96,15 @@ if( ! function_exists( 'wp_get_abilities' ) ) :
 				continue;
 			}
 	
+			// Step 1d: Leave out abilities whose required capabilities the current user doesn't have.
+			if ( $has_required_capabilities ) {
+				foreach ( $ability->get_required_capabilities() as $capability ) {
+					if ( ! current_user_can( $capability ) ) {
+						continue 2;
+					}
+				}
+			}
+	
 			// Step 2: Caller-scoped per-item callback.
 			$include = true;
 			if ( null !== $item_include_callback ) {
@@ -105,12 +115,12 @@ if( ! function_exists( 'wp_get_abilities' ) ) :
 			 * Filters whether an individual ability should be included in the result set.
 			 *
 			 * Fires after the declarative filters and the caller-scoped item_include_callback.
-			 * Plugins can use this to enforce universal inclusion rules regardless of
-			 * what the caller passed in $args.
+			 * Only abilities that pass the declarative filters reach this hook. It can override
+			 * the caller-scoped callback's result.
 			 *
 			 * @since 7.1.0
 			 *
-			 * @param bool       $include Whether to include the ability. Default true (after declarative filters pass).
+			 * @param bool       $include The caller-scoped callback's result, or true when no callback is provided.
 			 * @param WP_Ability $ability The ability instance being evaluated.
 			 * @param array      $args    The full $args array passed to wp_get_abilities().
 			 */
@@ -141,7 +151,7 @@ if( ! function_exists( 'wp_get_abilities' ) ) :
 	}
 endif;
 
-// wp-includes/abilities-api.php (WP 7.1.2)
+// wp-includes/abilities-api.php (WP 7.2)
 if( ! function_exists( 'wp_register_ability_category' ) ) :
 	function wp_register_ability_category( string $slug, array $args ): ?WP_Ability_Category {
 		if ( ! doing_action( 'wp_abilities_api_categories_init' ) ) {
@@ -167,7 +177,7 @@ if( ! function_exists( 'wp_register_ability_category' ) ) :
 	}
 endif;
 
-// wp-includes/abilities-api.php (WP 7.1.2)
+// wp-includes/abilities-api.php (WP 7.2)
 if( ! function_exists( 'wp_unregister_ability_category' ) ) :
 	function wp_unregister_ability_category( string $slug ): ?WP_Ability_Category {
 		$registry = WP_Ability_Categories_Registry::get_instance();

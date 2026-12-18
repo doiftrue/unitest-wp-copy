@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/html-api/class-wp-html-decoder.php (WP 7.1.2)
+// wp-includes/html-api/class-wp-html-decoder.php (WP 7.2)
 if( ! class_exists( 'WP_HTML_Decoder' ) ) :
 	class WP_HTML_Decoder {
 		/**
@@ -200,7 +200,7 @@ if( ! class_exists( 'WP_HTML_Decoder' ) ) :
 					continue;
 				}
 	
-				++$at;
+				$at = $next_character_reference_at + 1;
 			}
 	
 			if ( 0 === $was_at ) {
@@ -340,7 +340,7 @@ if( ! class_exists( 'WP_HTML_Decoder' ) ) :
 				 * This comment is here to note and explain why there's no check to
 				 * remove these characters or replace them.
 				 *
-				 * @see https://infra.spec.whatwg.org/#noncharacter
+				 * @link https://infra.spec.whatwg.org/#noncharacter
 				 */
 	
 				/*
@@ -451,8 +451,8 @@ if( ! class_exists( 'WP_HTML_Decoder' ) ) :
 			 * `/?random&amp;degree&amp;gt=0&amp;lt=360&amp;not=90` produces the intended
 			 * value regardless of the following character.)
 			 *
-			 * @see https://html.spec.whatwg.org/multipage/parsing.html#named-character-reference-state
-			 * @see https://html.spec.whatwg.org/multipage/named-characters.html#named-character-references
+			 * @link https://html.spec.whatwg.org/multipage/parsing.html#named-character-reference-state
+			 * @link https://html.spec.whatwg.org/multipage/named-characters.html#named-character-references
 			 */
 			if ( 'attribute' !== $context || ';' === $text[ $after_name - 1 ] || $after_name >= $length ) {
 				$match_byte_length = $after_name - $at;
@@ -489,7 +489,7 @@ if( ! class_exists( 'WP_HTML_Decoder' ) ) :
 		 *
 		 * @since 6.6.0
 		 *
-		 * @see https://www.rfc-editor.org/rfc/rfc3629 For the UTF-8 standard.
+		 * @link https://www.rfc-editor.org/rfc/rfc3629 For the UTF-8 standard.
 		 *
 		 * @param int $code_point Which code point to convert.
 		 * @return string Converted code point, or `�` if invalid.

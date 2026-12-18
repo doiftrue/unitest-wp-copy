@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/block-bindings.php (WP 7.1.2)
+// wp-includes/block-bindings.php (WP 7.2)
 if( ! function_exists( 'get_block_bindings_supported_attributes' ) ) :
 	function get_block_bindings_supported_attributes( $block_type ) {
 		$block_bindings_supported_attributes = array(
@@ -14,6 +14,7 @@ if( ! function_exists( 'get_block_bindings_supported_attributes' ) ) :
 			'core/post-date'          => array( 'datetime' ),
 			'core/navigation-link'    => array( 'url' ),
 			'core/navigation-submenu' => array( 'url' ),
+			'core/icon'               => array( 'icon' ),
 		);
 	
 		$supported_block_attributes =
@@ -54,14 +55,14 @@ if( ! function_exists( 'get_block_bindings_supported_attributes' ) ) :
 	}
 endif;
 
-// wp-includes/block-bindings.php (WP 7.1.2)
+// wp-includes/block-bindings.php (WP 7.2)
 if( ! function_exists( 'register_block_bindings_source' ) ) :
 	function register_block_bindings_source( string $source_name, array $source_properties ) {
 		return WP_Block_Bindings_Registry::get_instance()->register( $source_name, $source_properties );
 	}
 endif;
 
-// wp-includes/block-bindings.php (WP 7.1.2)
+// wp-includes/block-bindings.php (WP 7.2)
 if( ! function_exists( 'unregister_block_bindings_source' ) ) :
 	function unregister_block_bindings_source( string $source_name ) {
 		return WP_Block_Bindings_Registry::get_instance()->unregister( $source_name );

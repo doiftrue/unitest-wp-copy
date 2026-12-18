@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/html-api/class-wp-html-processor-state.php (WP 7.1.2)
+// wp-includes/html-api/class-wp-html-processor-state.php (WP 7.2)
 if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 	class WP_HTML_Processor_State {
 		/*
@@ -17,7 +17,7 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 * is added to the parser for more modes, add them here
 		 * following the same naming and value pattern.
 		 *
-		 * @see https://html.spec.whatwg.org/#the-insertion-mode
+		 * @link https://html.spec.whatwg.org/#the-insertion-mode
 		 */
 	
 		/**
@@ -25,8 +25,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.4.0
 		 *
-		 * @see https://html.spec.whatwg.org/#the-initial-insertion-mode
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#the-initial-insertion-mode
 		 *
 		 * @var string
 		 */
@@ -37,8 +37,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#the-before-html-insertion-mode
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#the-before-html-insertion-mode
 		 *
 		 * @var string
 		 */
@@ -49,8 +49,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-beforehead
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-beforehead
 		 *
 		 * @var string
 		 */
@@ -61,8 +61,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-inhead
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-inhead
 		 *
 		 * @var string
 		 */
@@ -73,8 +73,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-inheadnoscript
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-inheadnoscript
 		 *
 		 * @var string
 		 */
@@ -85,8 +85,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-afterhead
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-afterhead
 		 *
 		 * @var string
 		 */
@@ -97,8 +97,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.4.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-inbody
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-inbody
 		 *
 		 * @var string
 		 */
@@ -109,8 +109,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-intable
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-intable
 		 *
 		 * @var string
 		 */
@@ -121,8 +121,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-intabletext
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-intabletext
 		 *
 		 * @var string
 		 */
@@ -133,8 +133,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-incaption
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-incaption
 		 *
 		 * @var string
 		 */
@@ -145,8 +145,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-incolumngroup
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-incolumngroup
 		 *
 		 * @var string
 		 */
@@ -157,8 +157,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-intablebody
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-intablebody
 		 *
 		 * @var string
 		 */
@@ -169,8 +169,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-inrow
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-inrow
 		 *
 		 * @var string
 		 */
@@ -181,8 +181,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-incell
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-incell
 		 *
 		 * @var string
 		 */
@@ -221,8 +221,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-intemplate
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-intemplate
 		 *
 		 * @var string
 		 */
@@ -233,8 +233,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-afterbody
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-afterbody
 		 *
 		 * @var string
 		 */
@@ -245,8 +245,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-inframeset
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-inframeset
 		 *
 		 * @var string
 		 */
@@ -257,8 +257,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#parsing-main-afterframeset
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#parsing-main-afterframeset
 		 *
 		 * @var string
 		 */
@@ -269,8 +269,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#the-after-after-body-insertion-mode
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#the-after-after-body-insertion-mode
 		 *
 		 * @var string
 		 */
@@ -281,8 +281,8 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#the-after-after-frameset-insertion-mode
 		 * @see WP_HTML_Processor_State::$insertion_mode
+		 * @link https://html.spec.whatwg.org/#the-after-after-frameset-insertion-mode
 		 *
 		 * @var string
 		 */
@@ -293,7 +293,7 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/#the-insertion-mode:stack-of-template-insertion-modes
+		 * @link https://html.spec.whatwg.org/#the-insertion-mode:stack-of-template-insertion-modes
 		 *
 		 * @var array<string>
 		 */
@@ -306,7 +306,7 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.4.0
 		 *
-		 * @see https://html.spec.whatwg.org/#stack-of-open-elements
+		 * @link https://html.spec.whatwg.org/#stack-of-open-elements
 		 *
 		 * @var WP_HTML_Open_Elements
 		 */
@@ -319,7 +319,7 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.4.0
 		 *
-		 * @see https://html.spec.whatwg.org/#list-of-active-formatting-elements
+		 * @link https://html.spec.whatwg.org/#list-of-active-formatting-elements
 		 *
 		 * @var WP_HTML_Active_Formatting_Elements
 		 */
@@ -339,7 +339,7 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.4.0
 		 *
-		 * @see https://html.spec.whatwg.org/#insertion-mode
+		 * @link https://html.spec.whatwg.org/#insertion-mode
 		 *
 		 * @var string
 		 */
@@ -392,7 +392,7 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.7.0
 		 *
-		 * @see https://html.spec.whatwg.org/multipage/parsing.html#head-element-pointer
+		 * @link https://html.spec.whatwg.org/multipage/parsing.html#head-element-pointer
 		 *
 		 * @var WP_HTML_Token|null
 		 */
@@ -408,7 +408,7 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @todo This may be invalidated by a seek operation.
 		 *
-		 * @see https://html.spec.whatwg.org/#form-element-pointer
+		 * @link https://html.spec.whatwg.org/#form-element-pointer
 		 *
 		 * @since 6.7.0
 		 *
@@ -423,7 +423,7 @@ if( ! class_exists( 'WP_HTML_Processor_State' ) ) :
 		 *
 		 * @since 6.4.0
 		 *
-		 * @see https://html.spec.whatwg.org/#frameset-ok-flag
+		 * @link https://html.spec.whatwg.org/#frameset-ok-flag
 		 *
 		 * @var bool
 		 */

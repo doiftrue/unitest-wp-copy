@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/rest-api/class-wp-rest-response.php (WP 7.1.2)
+// wp-includes/rest-api/class-wp-rest-response.php (WP 7.2)
 if( ! class_exists( 'WP_REST_Response' ) ) :
 	class WP_REST_Response extends WP_HTTP_Response {
 	
@@ -10,7 +10,8 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 		 * Links related to the response.
 		 *
 		 * @since 4.4.0
-		 * @var array
+		 * @var array<string, array<string, mixed>[]> Map of link relation to list of links.
+		 * @phpstan-var array<non-falsy-string, array<Link>>
 		 */
 		protected $links = array();
 	
@@ -26,9 +27,23 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 		 * The handler that was used to create the response.
 		 *
 		 * @since 4.4.0
-		 * @var null|array
+		 * @var array<string, mixed>|null
+		 * @phpstan-var Route_Handler|null
 		 */
 		protected $matched_handler = null;
+	
+		/**
+		 * Whether each data processing feature is on for the response.
+		 *
+		 * @since 7.2.0
+		 * @var array<string, bool> Whether the `fields`, `embed` and `links` features are on. Every feature is on by default.
+		 * @phpstan-var Data_Processing
+		 */
+		protected $data_processing = array(
+			'fields' => true,
+			'embed'  => true,
+			'links'  => true,
+		);
 	
 		/**
 		 * Adds a link to the response.
@@ -40,10 +55,14 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 		 * @link https://tools.ietf.org/html/rfc5988
 		 * @link https://www.iana.org/assignments/link-relations/link-relations.xml
 		 *
-		 * @param string $rel        Link relation. Either an IANA registered type,
-		 *                           or an absolute URL.
-		 * @param string $href       Target URI for the link.
-		 * @param array  $attributes Optional. Link parameters to send along with the URL. Default empty array.
+		 * @param string               $rel        Link relation. Either an IANA registered type,
+		 *                                         or an absolute URL.
+		 * @param string               $href       Target URI for the link.
+		 * @param array<string, mixed> $attributes Optional. Link parameters to send along with the URL. Default empty array.
+		 *
+		 * @phpstan-param non-falsy-string $rel
+		 * @phpstan-param non-falsy-string $href
+		 * @phpstan-param Link_Attributes  $attributes
 		 */
 		public function add_link( $rel, $href, $attributes = array() ) {
 			if ( empty( $this->links[ $rel ] ) ) {
@@ -69,6 +88,8 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 		 * @param string      $rel  Link relation. Either an IANA registered type, or an absolute URL.
 		 * @param string|null $href Optional. Only remove links for the relation matching the given href.
 		 *                          Default null.
+		 *
+		 * @phpstan-param non-falsy-string $rel
 		 */
 		public function remove_link( $rel, $href = null ) {
 			if ( ! isset( $this->links[ $rel ] ) ) {
@@ -96,7 +117,9 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param array $links Map of link relation to list of links.
+		 * @param array<string, array<mixed>> $links Map of link relation to a link's attributes, or to a list of these.
+		 *
+		 * @phpstan-param array<non-falsy-string, Link_Input|list<Link_Input>> $links
 		 */
 		public function add_links( $links ) {
 			foreach ( $links as $rel => $set ) {
@@ -116,7 +139,9 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return array List of links.
+		 * @return array<string, array<string, mixed>[]> Map of link relation to list of links.
+		 *
+		 * @phpstan-return array<non-falsy-string, array<Link>>
 		 */
 		public function get_links() {
 			return $this->links;
@@ -132,10 +157,12 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 		 * @link https://tools.ietf.org/html/rfc5988
 		 * @link https://www.iana.org/assignments/link-relations/link-relations.xml
 		 *
-		 * @param string $rel   Link relation. Either an IANA registered type, or an absolute URL.
-		 * @param string $link  Target IRI for the link.
-		 * @param array  $other Optional. Other parameters to send, as an associative array.
-		 *                      Default empty array.
+		 * @param string                $rel   Link relation. Either an IANA registered type, or an absolute URL.
+		 * @param string                $link  Target IRI for the link.
+		 * @param array<string, string> $other Optional. Other parameters to send, as an associative array.
+		 *                                     Default empty array.
+		 *
+		 * @phpstan-param non-falsy-string $rel
 		 */
 		public function link_header( $rel, $link, $other = array() ) {
 			$header = '<' . $link . '>; rel="' . $rel . '"';
@@ -177,7 +204,9 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @return null|array The handler that was used to create the response.
+		 * @return array<string, mixed>|null The handler that was used to create the response.
+		 *
+		 * @phpstan-return Route_Handler|null
 		 */
 		public function get_matched_handler() {
 			return $this->matched_handler;
@@ -188,10 +217,56 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param array $handler The matched handler.
+		 * @param array<string, mixed> $handler The matched handler.
+		 *
+		 * @phpstan-param Route_Handler $handler
 		 */
 		public function set_matched_handler( $handler ) {
 			$this->matched_handler = $handler;
+		}
+	
+		/**
+		 * Retrieves whether each data processing feature is on for the response.
+		 *
+		 * The server sets the settings of the matched route when it dispatches a request, for responses
+		 * returned by the `rest_pre_dispatch` filter too. Every feature is on until then.
+		 *
+		 * @since 7.2.0
+		 *
+		 * @see WP_REST_Server::resolve_data_processing()
+		 *
+		 * @return array<string, bool> {
+		 *     Whether each data processing feature is on.
+		 *
+		 *     @type bool $fields Whether the `_fields` parameter filters the response data.
+		 *     @type bool $embed  Whether the `_embed` parameter embeds linked resources in the response data.
+		 *     @type bool $links  Whether the response links are added to the response data as `_links`.
+		 * }
+		 *
+		 * @phpstan-return Data_Processing
+		 */
+		public function get_data_processing() {
+			return $this->data_processing;
+		}
+	
+		/**
+		 * Sets whether each data processing feature is on for the response.
+		 *
+		 * The setting takes the form of the `data_processing` route option: `false` turns off every
+		 * feature, and an array turns off, or on, the features it names. Embedding needs the links, so
+		 * `embed` is off whenever `links` is off.
+		 *
+		 * @since 7.2.0
+		 *
+		 * @see WP_REST_Server::resolve_data_processing()
+		 *
+		 * @param bool|array<string, bool> $processing Whether every feature is on, or whether the `fields`, `embed`
+		 *                                             and `links` features are on. A feature not named stays on.
+		 *
+		 * @phpstan-param bool|array{fields?: bool, embed?: bool, links?: bool} $processing
+		 */
+		public function set_data_processing( $processing ) {
+			$this->data_processing = WP_REST_Server::resolve_data_processing( array( 'data_processing' => $processing ) );
 		}
 	
 		/**
@@ -240,7 +315,9 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 		 *
 		 * @since 4.5.0
 		 *
-		 * @return array Compact URIs.
+		 * @return array<string, string|bool>[] Compact URIs.
+		 *
+		 * @phpstan-return array<Curie>
 		 */
 		public function get_curies() {
 			$curies = array(
@@ -274,7 +351,9 @@ if( ! class_exists( 'WP_REST_Response' ) ) :
 			 *
 			 * @since 4.5.0
 			 *
-			 * @param array $additional Additional CURIEs to register with the REST API.
+			 * @param array<string, string|bool>[] $additional Additional CURIEs to register with the REST API.
+			 *
+			 * @phpstan-param array<Curie> $additional
 			 */
 			$additional = apply_filters( 'rest_response_link_curies', array() );
 	

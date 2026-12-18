@@ -8,7 +8,7 @@ use \WP_Error;
 use \WP_REST_Request;
 use \WP_REST_Response;
 
-// wp-includes/rest-api/class-wp-rest-server.php (WP 7.1.2)
+// wp-includes/rest-api/class-wp-rest-server.php (WP 7.2)
 trait WP_REST_Server__Copied_Methods {
 
 	public function __construct() {
@@ -104,20 +104,27 @@ trait WP_REST_Server__Copied_Methods {
 	}
 
 	public function response_to_data( $response, $embed ) {
-		$data  = $response->get_data();
-		$links = self::get_compact_response_links( $response );
+		$data = $response->get_data();
+
+		// Scalar and object data has no place for links or embedded resources, unless the object acts as an array.
+		if ( null !== $data && ! is_array( $data ) && ! $data instanceof ArrayAccess ) {
+			return $data;
+		}
+
+		$processing = $response->get_data_processing();
+		$links      = $processing['links'] ? self::get_compact_response_links( $response ) : array();
 
 		if ( ! empty( $links ) ) {
 			// Convert links to part of the data.
 			$data['_links'] = $links;
 		}
 
-		if ( $embed ) {
+		if ( $embed && $processing['embed'] ) {
 			$this->embed_cache = array();
 			// Determine if this is a numeric array.
 			if ( wp_is_numeric_array( $data ) ) {
 				foreach ( $data as $key => $item ) {
-					$data[ $key ] = $this->embed_links( $item, $embed );
+					$data[ $key ] = is_array( $item ) || $item instanceof ArrayAccess ? $this->embed_links( $item, $embed ) : $item;
 				}
 			} else {
 				$data = $this->embed_links( $data, $embed );
@@ -195,7 +202,7 @@ trait WP_REST_Server__Copied_Methods {
 		$headers = rest_send_allow_header( $response, $server, $request )->get_headers();
 
 		foreach ( $headers as $name => $value ) {
-			$name = WP_REST_Request::canonicalize_header_name( $name );
+			$name = $request::canonicalize_header_name( $name );
 
 			$target_hints[ $name ] = array_map( 'trim', explode( ',', $value ) );
 		}
@@ -390,10 +397,12 @@ trait WP_REST_Server__Copied_Methods {
 		 *
 		 * @since 4.4.0
 		 *
-		 * @param array $endpoints The available endpoints. An array of matching regex patterns, each mapped
-		 *                         to an array of callbacks for the endpoint. These take the format
-		 *                         `'/path/regex' => array( $callback, $bitmask )` or
-		 *                         `'/path/regex' => array( array( $callback, $bitmask ).
+		 * @param array $endpoints The available endpoints, as registered and before normalization.
+		 *                         An array of matching regex patterns, each mapped either to a single
+		 *                         endpoint's arguments or to an array of them, alongside any route
+		 *                         options under their own non-numeric keys.
+		 *
+		 * @phpstan-param array<non-empty-string, array<array-key, mixed>> $endpoints
 		 */
 		$endpoints = apply_filters( 'rest_endpoints', $endpoints );
 
@@ -413,9 +422,7 @@ trait WP_REST_Server__Copied_Methods {
 				$handlers = array( $handlers );
 			}
 
-			if ( ! isset( $this->route_options[ $route ] ) ) {
-				$this->route_options[ $route ] = array();
-			}
+			$this->route_options[ $route ] ??= array();
 
 			foreach ( $handlers as $key => &$handler ) {
 
@@ -432,7 +439,15 @@ trait WP_REST_Server__Copied_Methods {
 				if ( is_string( $handler['methods'] ) ) {
 					$methods = explode( ',', $handler['methods'] );
 				} elseif ( is_array( $handler['methods'] ) ) {
-					$methods = $handler['methods'];
+					$methods = array();
+
+					/*
+					 * Array values may themselves be comma-separated, either written that way or
+					 * because they are a multi-method constant such as WP_REST_Server::EDITABLE.
+					 */
+					foreach ( array_filter( $handler['methods'], 'is_string' ) as $method ) {
+						$methods = array_merge( $methods, explode( ',', $method ) );
+					}
 				} else {
 					$methods = array();
 				}
@@ -445,6 +460,12 @@ trait WP_REST_Server__Copied_Methods {
 				}
 			}
 		}
+
+		/*
+		 * The loop above is what turns each registered handler into the documented shape,
+		 * but it does so by reference, which static analysis cannot follow.
+		 */
+		/** @phpstan-var array<non-empty-string, array<int, Route_Handler>> $endpoints */
 
 		return $endpoints;
 	}
@@ -459,6 +480,42 @@ trait WP_REST_Server__Copied_Methods {
 		}
 
 		return $this->route_options[ $route ];
+	}
+
+	public static function resolve_data_processing( $handler, $route_options = null ) {
+		$processing = array(
+			'fields' => true,
+			'embed'  => true,
+			'links'  => true,
+		);
+
+		$settings = array(
+			$route_options['data_processing'] ?? null,
+			$handler['data_processing'] ?? null,
+		);
+
+		foreach ( $settings as $setting ) {
+			if ( is_bool( $setting ) ) {
+				$processing = array_fill_keys( array_keys( $processing ), $setting );
+				continue;
+			}
+
+			if ( ! is_array( $setting ) ) {
+				continue;
+			}
+
+			foreach ( array_keys( $processing ) as $feature ) {
+				if ( isset( $setting[ $feature ] ) ) {
+					$processing[ $feature ] = (bool) $setting[ $feature ];
+				}
+			}
+		}
+
+		if ( ! $processing['links'] ) {
+			$processing['embed'] = false;
+		}
+
+		return $processing;
 	}
 
 	public function dispatch( $request ) {
@@ -487,6 +544,12 @@ trait WP_REST_Server__Copied_Methods {
 			// ...then convert WP_Error across.
 			if ( is_wp_error( $result ) ) {
 				$result = $this->error_to_response( $result );
+			}
+
+			// The response matched no handler, so it follows the settings of the handler the request would match.
+			$match = $this->find_handler_for_request( $request );
+			if ( null !== $match ) {
+				$result->set_data_processing( $match[1]['data_processing'] ?? true );
 			}
 
 			array_pop( $this->dispatching_requests );
@@ -534,6 +597,39 @@ trait WP_REST_Server__Copied_Methods {
 	}
 
 	protected function match_request_to_handler( $request ) {
+		$match = $this->find_handler_for_request( $request );
+
+		if ( null === $match ) {
+			return new WP_Error(
+				'rest_no_route',
+				__( 'No route was found matching the URL and request method.' ),
+				array( 'status' => 404 )
+			);
+		}
+
+		list( $route, $handler, $args ) = $match;
+
+		if ( ! is_callable( $handler['callback'] ) ) {
+			return array( $route, $handler );
+		}
+
+		$request->set_url_params( $args );
+		$request->set_attributes( $handler );
+
+		$defaults = array();
+
+		foreach ( $handler['args'] as $arg => $options ) {
+			if ( isset( $options['default'] ) ) {
+				$defaults[ $arg ] = $options['default'];
+			}
+		}
+
+		$request->set_default_params( $defaults );
+
+		return array( $route, $handler );
+	}
+
+	protected function find_handler_for_request( $request ) {
 		$method = $request->get_method();
 		$path   = $request->get_route();
 
@@ -567,8 +663,6 @@ trait WP_REST_Server__Copied_Methods {
 			}
 
 			foreach ( $handlers as $handler ) {
-				$callback = $handler['callback'];
-
 				// Fallback to GET method if no HEAD method is registered.
 				$checked_method = $method;
 				if ( 'HEAD' === $method && empty( $handler['methods']['HEAD'] ) ) {
@@ -578,32 +672,14 @@ trait WP_REST_Server__Copied_Methods {
 					continue;
 				}
 
-				if ( ! is_callable( $callback ) ) {
-					return array( $route, $handler );
-				}
+				// Resolve the data processing settings once, for the request attributes, the matched handler and the response.
+				$handler['data_processing'] = self::resolve_data_processing( $handler, $this->get_route_options( $route ) );
 
-				$request->set_url_params( $args );
-				$request->set_attributes( $handler );
-
-				$defaults = array();
-
-				foreach ( $handler['args'] as $arg => $options ) {
-					if ( isset( $options['default'] ) ) {
-						$defaults[ $arg ] = $options['default'];
-					}
-				}
-
-				$request->set_default_params( $defaults );
-
-				return array( $route, $handler );
+				return array( $route, $handler, $args );
 			}
 		}
 
-		return new WP_Error(
-			'rest_no_route',
-			__( 'No route was found matching the URL and request method.' ),
-			array( 'status' => 404 )
-		);
+		return null;
 	}
 
 	protected function respond_to_request( $request, $route, $handler, $response ) {
@@ -621,8 +697,10 @@ trait WP_REST_Server__Copied_Methods {
 		 *
 		 * @param WP_REST_Response|WP_HTTP_Response|WP_Error|mixed $response Result to send to the client.
 		 *                                                                   Usually a WP_REST_Response or WP_Error.
-		 * @param array                                            $handler  Route handler used for the request.
+		 * @param array<string, mixed>                             $handler  Route handler used for the request.
 		 * @param WP_REST_Request                                  $request  Request used to generate the response.
+		 *
+		 * @phpstan-param Route_Handler $handler
 		 */
 		$response = apply_filters( 'rest_request_before_callbacks', $response, $handler, $request );
 
@@ -650,10 +728,12 @@ trait WP_REST_Server__Copied_Methods {
 			 * @since 4.4.0
 			 * @since 4.5.0 Added `$route` and `$handler` parameters.
 			 *
-			 * @param mixed           $dispatch_result Dispatch result, will be used if not empty.
-			 * @param WP_REST_Request $request         Request used to generate the response.
-			 * @param string          $route           Route matched for the request.
-			 * @param array           $handler         Route handler used for the request.
+			 * @param mixed                $dispatch_result Dispatch result, will be used if not empty.
+			 * @param WP_REST_Request      $request         Request used to generate the response.
+			 * @param string               $route           Route matched for the request.
+			 * @param array<string, mixed> $handler         Route handler used for the request.
+			 *
+			 * @phpstan-param Route_Handler $handler
 			 */
 			$dispatch_result = apply_filters( 'rest_dispatch_request', null, $request, $route, $handler );
 
@@ -683,8 +763,10 @@ trait WP_REST_Server__Copied_Methods {
 		 *
 		 * @param WP_REST_Response|WP_HTTP_Response|WP_Error|mixed $response Result to send to the client.
 		 *                                                                   Usually a WP_REST_Response or WP_Error.
-		 * @param array                                            $handler  Route handler used for the request.
+		 * @param array<string, mixed>                             $handler  Route handler used for the request.
 		 * @param WP_REST_Request                                  $request  Request used to generate the response.
+		 *
+		 * @phpstan-param Route_Handler $handler
 		 */
 		$response = apply_filters( 'rest_request_after_callbacks', $response, $handler, $request );
 
@@ -696,6 +778,7 @@ trait WP_REST_Server__Copied_Methods {
 
 		$response->set_matched_route( $route );
 		$response->set_matched_handler( $handler );
+		$response->set_data_processing( $handler['data_processing'] ?? true );
 
 		return $response;
 	}
@@ -779,10 +862,11 @@ trait WP_REST_Server__Copied_Methods {
 			'endpoints' => array(),
 		);
 
-		$allow_batch = false;
+		$allow_batch   = false;
+		$route_options = $this->get_route_options( $route );
 
-		if ( isset( $this->route_options[ $route ] ) ) {
-			$options = $this->route_options[ $route ];
+		if ( null !== $route_options ) {
+			$options = $route_options;
 
 			if ( isset( $options['namespace'] ) ) {
 				$data['namespace'] = $options['namespace'];
@@ -1014,6 +1098,12 @@ trait WP_REST_Server__Copied_Methods {
 					}
 
 					$result = $this->respond_to_request( $single_request, $route, $handler, $error );
+				}
+			} elseif ( ! is_wp_error( $matches[ $i ] ) ) {
+				// The response matched no handler, so it follows the settings of the handler the request matched.
+				$result = rest_ensure_response( $result );
+				if ( $result instanceof WP_REST_Response ) {
+					$result->set_data_processing( $matches[ $i ][1]['data_processing'] ?? true );
 				}
 			}
 

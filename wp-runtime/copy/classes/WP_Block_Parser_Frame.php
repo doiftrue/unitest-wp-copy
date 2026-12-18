@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-block-parser-frame.php (WP 7.1.2)
+// wp-includes/class-wp-block-parser-frame.php (WP 7.2)
 if( ! class_exists( 'WP_Block_Parser_Frame' ) ) :
 	class WP_Block_Parser_Frame {
 		/**
@@ -42,7 +42,7 @@ if( ! class_exists( 'WP_Block_Parser_Frame' ) ) :
 		 * Byte offset into document where leading HTML before token starts
 		 *
 		 * @since 5.0.0
-		 * @var int
+		 * @var int|null
 		 */
 		public $leading_html_start;
 	

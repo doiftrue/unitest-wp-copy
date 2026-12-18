@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/l10n.php (WP 7.1.2)
+// wp-includes/l10n.php (WP 7.2)
 if( ! function_exists( 'wp_get_word_count_type' ) ) :
 	function wp_get_word_count_type() {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
@@ -20,7 +20,7 @@ if( ! function_exists( 'wp_get_word_count_type' ) ) :
 	}
 endif;
 
-// wp-includes/l10n.php (WP 7.1.2)
+// wp-includes/l10n.php (WP 7.2)
 if( ! function_exists( 'wp_get_list_item_separator' ) ) :
 	function wp_get_list_item_separator() {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
@@ -39,7 +39,7 @@ if( ! function_exists( 'wp_get_list_item_separator' ) ) :
 	}
 endif;
 
-// wp-includes/l10n.php (WP 7.1.2)
+// wp-includes/l10n.php (WP 7.2)
 if( ! function_exists( 'is_rtl' ) ) :
 	function is_rtl() {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
@@ -54,7 +54,7 @@ if( ! function_exists( 'is_rtl' ) ) :
 	}
 endif;
 
-// wp-includes/l10n.php (WP 7.1.2)
+// wp-includes/l10n.php (WP 7.2)
 if( ! function_exists( 'get_locale' ) ) :
 	function get_locale() {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
@@ -64,8 +64,18 @@ if( ! function_exists( 'get_locale' ) ) :
 		global $locale, $wp_local_package;
 	
 		if ( isset( $locale ) ) {
+			if ( empty( $locale ) || ! is_string( $locale ) ) {
+				$locale = 'en_US';
+			}
+	
 			/** This filter is documented in wp-includes/l10n.php */
-			return apply_filters( 'locale', $locale );
+			$filtered_locale = apply_filters( 'locale', $locale );
+	
+			if ( empty( $filtered_locale ) || ! is_string( $filtered_locale ) ) {
+				return $locale;
+			}
+	
+			return $filtered_locale;
 		}
 	
 		if ( isset( $wp_local_package ) ) {
@@ -99,22 +109,30 @@ if( ! function_exists( 'get_locale' ) ) :
 			}
 		}
 	
-		if ( empty( $locale ) ) {
+		if ( empty( $locale ) || ! is_string( $locale ) ) {
 			$locale = 'en_US';
 		}
 	
 		/**
 		 * Filters the locale ID of the WordPress installation.
 		 *
+		 * A non-string or empty value is ignored.
+		 *
 		 * @since 1.5.0
 		 *
 		 * @param string $locale The locale ID.
 		 */
-		return apply_filters( 'locale', $locale );
+		$filtered_locale = apply_filters( 'locale', $locale );
+	
+		if ( empty( $filtered_locale ) || ! is_string( $filtered_locale ) ) {
+			return $locale;
+		}
+	
+		return $filtered_locale;
 	}
 endif;
 
-// wp-includes/l10n.php (WP 7.1.2)
+// wp-includes/l10n.php (WP 7.2)
 if( ! function_exists( 'determine_locale' ) ) :
 	function determine_locale() {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
@@ -161,18 +179,26 @@ if( ! function_exists( 'determine_locale' ) ) :
 			}
 		}
 	
-		if ( ! $determined_locale ) {
+		if ( empty( $determined_locale ) || ! is_string( $determined_locale ) ) {
 			$determined_locale = get_locale();
 		}
 	
 		/**
 		 * Filters the locale for the current request.
 		 *
+		 * A non-string or empty value is ignored.
+		 *
 		 * @since 5.0.0
 		 *
 		 * @param string $determined_locale The locale.
 		 */
-		return apply_filters( 'determine_locale', $determined_locale );
+		$filtered_locale = apply_filters( 'determine_locale', $determined_locale );
+	
+		if ( empty( $filtered_locale ) || ! is_string( $filtered_locale ) ) {
+			return $determined_locale;
+		}
+	
+		return $filtered_locale;
 	}
 endif;
 

@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'get_shortcode_tags_in_content' ) ) :
 	function get_shortcode_tags_in_content( $content ) {
 		if ( ! str_contains( $content, '[' ) ) {
@@ -30,28 +30,28 @@ if( ! function_exists( 'get_shortcode_tags_in_content' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( '_filter_do_shortcode_context' ) ) :
 	function _filter_do_shortcode_context() {
 		return 'do_shortcode';
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'apply_shortcodes' ) ) :
 	function apply_shortcodes( $content, $ignore_html = false ) {
 		return do_shortcode( $content, $ignore_html );
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'get_shortcode_atts_regex' ) ) :
 	function get_shortcode_atts_regex() {
 		return '/([\w-]+)\s*=\s*"([^"]*)"(?:\s|$)|([\w-]+)\s*=\s*\'([^\']*)\'(?:\s|$)|([\w-]+)\s*=\s*([^\s\'"]+)(?:\s|$)|"([^"]*)"(?:\s|$)|\'([^\']*)\'(?:\s|$)|(\S+)(?:\s|$)/';
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'do_shortcodes_in_html_tags' ) ) :
 	function do_shortcodes_in_html_tags( $content, $ignore_html, $tagnames ) {
 		// Normalize entities in unfiltered HTML before adding placeholders.
@@ -155,7 +155,7 @@ if( ! function_exists( 'do_shortcodes_in_html_tags' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'unescape_invalid_shortcodes' ) ) :
 	function unescape_invalid_shortcodes( $content ) {
 		// Clean up entire string, avoids re-parsing HTML.
@@ -170,7 +170,7 @@ if( ! function_exists( 'unescape_invalid_shortcodes' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'has_shortcode' ) ) :
 	function has_shortcode( $content, $tag ) {
 		if ( ! str_contains( $content, '[' ) ) {
@@ -195,7 +195,7 @@ if( ! function_exists( 'has_shortcode' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'strip_shortcode_tag' ) ) :
 	function strip_shortcode_tag( $m ) {
 		// Allow [[foo]] syntax for escaping a tag.
@@ -207,7 +207,7 @@ if( ! function_exists( 'strip_shortcode_tag' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'add_shortcode' ) ) :
 	function add_shortcode( $tag, $callback ) {
 		global $shortcode_tags;
@@ -239,7 +239,7 @@ if( ! function_exists( 'add_shortcode' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'remove_shortcode' ) ) :
 	function remove_shortcode( $tag ) {
 		global $shortcode_tags;
@@ -248,7 +248,7 @@ if( ! function_exists( 'remove_shortcode' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'remove_all_shortcodes' ) ) :
 	function remove_all_shortcodes() {
 		global $shortcode_tags;
@@ -257,7 +257,7 @@ if( ! function_exists( 'remove_all_shortcodes' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'do_shortcode' ) ) :
 	function do_shortcode( $content, $ignore_html = false ) {
 		global $shortcode_tags;
@@ -303,7 +303,7 @@ if( ! function_exists( 'do_shortcode' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'get_shortcode_regex' ) ) :
 	function get_shortcode_regex( $tagnames = null ) {
 		global $shortcode_tags;
@@ -351,7 +351,7 @@ if( ! function_exists( 'get_shortcode_regex' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'do_shortcode_tag' ) ) :
 	function do_shortcode_tag( $m ) {
 		global $shortcode_tags;
@@ -412,26 +412,56 @@ if( ! function_exists( 'do_shortcode_tag' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'shortcode_parse_atts' ) ) :
 	function shortcode_parse_atts( $text ) {
+		// Decodes like stripcslashes(), except that a hex or octal escape that decodes
+		// to `<`, `>`, `"` or `'` produces `&lt;`, `&gt;`, `&quot;` or `&#039;`.
+		$decode = static function ( $value ) {
+			if ( ! str_contains( $value, '\\' ) ) {
+				return $value;
+			}
+	
+			return preg_replace_callback(
+				'/\\\\(?:x[0-9A-Fa-f]{1,2}|[0-7]{1,3}|.)/s',
+				static function ( $matches ) {
+					$decoded = stripcslashes( $matches[0] );
+	
+					// A two-byte escape cannot decode to a structural character that the raw value lacks.
+					if ( 2 === strlen( $matches[0] ) ) {
+						return $decoded;
+					}
+	
+					$structural = array(
+						'<' => '&lt;',
+						'>' => '&gt;',
+						'"' => '&quot;',
+						"'" => '&#039;',
+					);
+	
+					return $structural[ $decoded ] ?? $decoded;
+				},
+				$value
+			);
+		};
+	
 		$atts    = array();
 		$pattern = get_shortcode_atts_regex();
 		$text    = preg_replace( "/[\x{00a0}\x{200b}]+/u", ' ', $text );
 		if ( preg_match_all( $pattern, $text, $match, PREG_SET_ORDER ) ) {
 			foreach ( $match as $m ) {
 				if ( ! empty( $m[1] ) ) {
-					$atts[ strtolower( $m[1] ) ] = stripcslashes( $m[2] );
+					$atts[ strtolower( $m[1] ) ] = $decode( $m[2] );
 				} elseif ( ! empty( $m[3] ) ) {
-					$atts[ strtolower( $m[3] ) ] = stripcslashes( $m[4] );
+					$atts[ strtolower( $m[3] ) ] = $decode( $m[4] );
 				} elseif ( ! empty( $m[5] ) ) {
-					$atts[ strtolower( $m[5] ) ] = stripcslashes( $m[6] );
+					$atts[ strtolower( $m[5] ) ] = $decode( $m[6] );
 				} elseif ( isset( $m[7] ) && strlen( $m[7] ) ) {
-					$atts[] = stripcslashes( $m[7] );
+					$atts[] = $decode( $m[7] );
 				} elseif ( isset( $m[8] ) && strlen( $m[8] ) ) {
-					$atts[] = stripcslashes( $m[8] );
+					$atts[] = $decode( $m[8] );
 				} elseif ( isset( $m[9] ) ) {
-					$atts[] = stripcslashes( $m[9] );
+					$atts[] = $decode( $m[9] );
 				}
 			}
 	
@@ -449,7 +479,7 @@ if( ! function_exists( 'shortcode_parse_atts' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'shortcode_atts' ) ) :
 	function shortcode_atts( $pairs, $atts, $shortcode = '' ) {
 		$atts = (array) $atts;
@@ -484,7 +514,7 @@ if( ! function_exists( 'shortcode_atts' ) ) :
 	}
 endif;
 
-// wp-includes/shortcodes.php (WP 7.1.2)
+// wp-includes/shortcodes.php (WP 7.2)
 if( ! function_exists( 'strip_shortcodes' ) ) :
 	function strip_shortcodes( $content ) {
 		global $shortcode_tags;

@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/html-api/class-wp-html-token.php (WP 7.1.2)
+// wp-includes/html-api/class-wp-html-token.php (WP 7.2)
 if( ! class_exists( 'WP_HTML_Token' ) ) :
 	class WP_HTML_Token {
 		/**
@@ -28,6 +28,7 @@ if( ! class_exists( 'WP_HTML_Token' ) ) :
 		 * @see WP_HTML_Processor::get_tag()
 		 *
 		 * @var string
+		 * @phpstan-var non-falsy-string
 		 */
 		public $node_name = null;
 	
@@ -39,7 +40,7 @@ if( ! class_exists( 'WP_HTML_Token' ) ) :
 		 *
 		 * @since 6.4.0
 		 *
-		 * @see https://html.spec.whatwg.org/#self-closing-flag
+		 * @link https://html.spec.whatwg.org/#self-closing-flag
 		 *
 		 * @var bool
 		 */
@@ -66,6 +67,7 @@ if( ! class_exists( 'WP_HTML_Token' ) ) :
 		/**
 		 * Called when token is garbage-collected or otherwise destroyed.
 		 *
+		 * @since 6.4.0
 		 * @var callable|null
 		 */
 		public $on_destroy = null;
@@ -80,6 +82,8 @@ if( ! class_exists( 'WP_HTML_Token' ) ) :
 		 * @param string        $node_name             Name of node token represents; if uppercase, an HTML element; if lowercase, a special value like "marker".
 		 * @param bool          $has_self_closing_flag Whether the source token contains the self-closing flag, regardless of whether it's valid.
 		 * @param callable|null $on_destroy            Optional. Function to call when destroying token, useful for releasing the bookmark.
+		 *
+		 * @phpstan-param non-falsy-string $node_name
 		 */
 		public function __construct( ?string $bookmark_name, string $node_name, bool $has_self_closing_flag, ?callable $on_destroy = null ) {
 			$this->bookmark_name         = $bookmark_name;

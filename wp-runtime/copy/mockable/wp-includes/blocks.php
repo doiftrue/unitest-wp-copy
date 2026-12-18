@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/blocks.php (WP 7.1.2)
+// wp-includes/blocks.php (WP 7.2)
 if( ! function_exists( 'get_hooked_blocks' ) ) :
 	function get_hooked_blocks() {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
@@ -16,12 +16,6 @@ if( ! function_exists( 'get_hooked_blocks' ) ) :
 				continue;
 			}
 			foreach ( $block_type->block_hooks as $anchor_block_type => $relative_position ) {
-				if ( ! isset( $hooked_blocks[ $anchor_block_type ] ) ) {
-					$hooked_blocks[ $anchor_block_type ] = array();
-				}
-				if ( ! isset( $hooked_blocks[ $anchor_block_type ][ $relative_position ] ) ) {
-					$hooked_blocks[ $anchor_block_type ][ $relative_position ] = array();
-				}
 				$hooked_blocks[ $anchor_block_type ][ $relative_position ][] = $block_type->name;
 			}
 		}
@@ -30,7 +24,7 @@ if( ! function_exists( 'get_hooked_blocks' ) ) :
 	}
 endif;
 
-// wp-includes/blocks.php (WP 7.1.2)
+// wp-includes/blocks.php (WP 7.2)
 if( ! function_exists( 'get_dynamic_block_names' ) ) :
 	function get_dynamic_block_names() {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
