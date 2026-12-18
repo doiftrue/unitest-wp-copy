@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/ms-blogs.php (WP 6.5.12)
+// wp-includes/ms-blogs.php (WP 6.5.15)
 if( ! function_exists( 'clean_site_details_cache' ) ) :
 	function clean_site_details_cache( $site_id = 0 ) {
 		$site_id = (int) $site_id;

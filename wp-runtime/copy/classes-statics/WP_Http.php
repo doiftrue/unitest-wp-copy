@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-http.php (WP 6.5.12)
+// wp-includes/class-wp-http.php (WP 6.5.15)
 if( ! function_exists( 'WP_Http__make_absolute_url' ) ) :
 	function WP_Http__make_absolute_url( $maybe_relative_path, $url ) {
 			if ( empty( $url ) ) {
@@ -57,7 +57,10 @@ if( ! function_exists( 'WP_Http__make_absolute_url' ) ) :
 	
 				// Strip all /path/../ out of the path.
 				while ( strpos( $path, '../' ) > 1 ) {
-					$path = preg_replace( '![^/]+/\.\./!', '', $path );
+					$path = preg_replace( '![^/]+/\.\./!', '', $path, -1, $segment_replacement_count );
+					if ( 0 === $segment_replacement_count ) {
+						break;
+					}
 				}
 	
 				// Strip any final leading ../ from the path.
@@ -78,7 +81,7 @@ if( ! function_exists( 'WP_Http__make_absolute_url' ) ) :
 		}
 endif;
 
-// wp-includes/class-wp-http.php (WP 6.5.12)
+// wp-includes/class-wp-http.php (WP 6.5.15)
 if( ! function_exists( 'WP_Http__is_ip_address' ) ) :
 	function WP_Http__is_ip_address( $maybe_ip ) {
 			if ( preg_match( '/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/', $maybe_ip ) ) {

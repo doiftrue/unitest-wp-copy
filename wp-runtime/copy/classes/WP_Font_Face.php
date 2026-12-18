@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/fonts/class-wp-font-face.php (WP 6.5.12)
+// wp-includes/fonts/class-wp-font-face.php (WP 6.5.15)
 if( ! class_exists( 'WP_Font_Face' ) ) :
 	class WP_Font_Face {
 	

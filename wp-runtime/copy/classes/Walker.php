@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-walker.php (WP 6.5.12)
+// wp-includes/class-wp-walker.php (WP 6.5.15)
 if( ! class_exists( 'Walker' ) ) :
 	class Walker {
 		/**

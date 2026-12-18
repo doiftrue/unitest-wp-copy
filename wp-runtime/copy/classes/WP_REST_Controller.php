@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/rest-api/endpoints/class-wp-rest-controller.php (WP 6.5.12)
+// wp-includes/rest-api/endpoints/class-wp-rest-controller.php (WP 6.5.15)
 if( ! class_exists( 'WP_REST_Controller' ) ) :
 	abstract class WP_REST_Controller {
 	

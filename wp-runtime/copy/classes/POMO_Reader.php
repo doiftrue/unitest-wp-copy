@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/pomo/streams.php (WP 6.5.12)
+// wp-includes/pomo/streams.php (WP 6.5.15)
 if( ! class_exists( 'POMO_Reader' ) ) :
 		class POMO_Reader {
 	

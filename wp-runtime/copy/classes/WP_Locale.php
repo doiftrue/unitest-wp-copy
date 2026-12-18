@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-locale.php (WP 6.5.12)
+// wp-includes/class-wp-locale.php (WP 6.5.15)
 if( ! class_exists( 'WP_Locale' ) ) :
 	class WP_Locale {
 		/**

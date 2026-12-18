@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/load.php (WP 6.5.12)
+// wp-includes/load.php (WP 6.5.15)
 if( ! function_exists( 'wp_is_development_mode' ) ) :
 	function wp_is_development_mode( $mode ) {
 		$current_mode = wp_get_development_mode();
@@ -20,20 +20,20 @@ if( ! function_exists( 'wp_is_development_mode' ) ) :
 	}
 endif;
 
-// wp-includes/load.php (WP 6.5.12)
+// wp-includes/load.php (WP 6.5.15)
 if( ! function_exists( 'wp_is_json_media_type' ) ) :
 	function wp_is_json_media_type( $media_type ) {
 		static $cache = array();
 	
 		if ( ! isset( $cache[ $media_type ] ) ) {
-			$cache[ $media_type ] = (bool) preg_match( '/(^|\s|,)application\/([\w!#\$&-\^\.\+]+\+)?json(\+oembed)?($|\s|;|,)/i', $media_type );
+			$cache[ $media_type ] = (bool) preg_match( '/(^|\s|,)application\/([\w!#\$&\-\^\.\+]+\+)?json(\+oembed)?($|\s|;|,)/i', $media_type );
 		}
 	
 		return $cache[ $media_type ];
 	}
 endif;
 
-// wp-includes/load.php (WP 6.5.12)
+// wp-includes/load.php (WP 6.5.15)
 if( ! function_exists( 'wp_is_ini_value_changeable' ) ) :
 	function wp_is_ini_value_changeable( $setting ) {
 		static $ini_all;
@@ -62,7 +62,7 @@ if( ! function_exists( 'wp_is_ini_value_changeable' ) ) :
 	}
 endif;
 
-// wp-includes/load.php (WP 6.5.12)
+// wp-includes/load.php (WP 6.5.15)
 if( ! function_exists( 'wp_convert_hr_to_bytes' ) ) :
 	function wp_convert_hr_to_bytes( $value ) {
 		$value = strtolower( trim( $value ) );
@@ -81,7 +81,7 @@ if( ! function_exists( 'wp_convert_hr_to_bytes' ) ) :
 	}
 endif;
 
-// wp-includes/load.php (WP 6.5.12)
+// wp-includes/load.php (WP 6.5.15)
 if( ! function_exists( 'is_wp_error' ) ) :
 	function is_wp_error( $thing ) {
 		$is_wp_error = ( $thing instanceof WP_Error );
@@ -101,7 +101,7 @@ if( ! function_exists( 'is_wp_error' ) ) :
 	}
 endif;
 
-// wp-includes/load.php (WP 6.5.12)
+// wp-includes/load.php (WP 6.5.15)
 if( ! function_exists( 'timer_start' ) ) :
 	function timer_start() {
 		global $timestart;

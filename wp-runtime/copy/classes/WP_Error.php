@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-error.php (WP 6.5.12)
+// wp-includes/class-wp-error.php (WP 6.5.15)
 if( ! class_exists( 'WP_Error' ) ) :
 	class WP_Error {
 		/**

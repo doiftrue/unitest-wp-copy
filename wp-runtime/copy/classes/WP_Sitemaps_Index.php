@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/sitemaps/class-wp-sitemaps-index.php (WP 6.5.12)
+// wp-includes/sitemaps/class-wp-sitemaps-index.php (WP 6.5.15)
 if( ! class_exists( 'WP_Sitemaps_Index' ) ) :
 	class WP_Sitemaps_Index {
 		/**
