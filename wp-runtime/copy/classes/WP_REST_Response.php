@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/rest-api/class-wp-rest-response.php (WP 7.0.6)
+// wp-includes/rest-api/class-wp-rest-response.php (WP 7.0.9)
 if( ! class_exists( 'WP_REST_Response' ) ) :
 	class WP_REST_Response extends WP_HTTP_Response {
 	

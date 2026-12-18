@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/html-api/class-wp-html-decoder.php (WP 7.0.6)
+// wp-includes/html-api/class-wp-html-decoder.php (WP 7.0.9)
 if( ! class_exists( 'WP_HTML_Decoder' ) ) :
 	class WP_HTML_Decoder {
 		/**

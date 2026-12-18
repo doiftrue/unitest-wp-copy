@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-date-query.php (WP 7.0.6)
+// wp-includes/class-wp-date-query.php (WP 7.0.9)
 if( ! class_exists( 'WP_Date_Query' ) ) :
 	class WP_Date_Query {
 		/**

@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/abilities-api/class-wp-abilities-registry.php (WP 7.0.6)
+// wp-includes/abilities-api/class-wp-abilities-registry.php (WP 7.0.9)
 if( ! class_exists( 'WP_Abilities_Registry' ) ) :
 	class WP_Abilities_Registry {
 		/**
