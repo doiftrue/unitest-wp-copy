@@ -1,4 +1,4 @@
-The following functions and classes are available in this (unit test) environment. Symbols are copied from WordPress 6.9.9.
+The following functions and classes are available in this (unit test) environment. Symbols are copied from WordPress 6.9.12.
 
 Runtime-adapted classes (NOT mockable via WP_Mock).
 Partially copied WordPress classes provided by the runtime. Use them directly or extend them to build your own mock.
@@ -160,8 +160,6 @@ wp_get_ability()
 wp_get_ability_categories()
 wp_get_ability_category()
 wp_get_additional_image_sizes()
-wp_get_connector()
-wp_get_connectors()
 wp_get_development_mode()
 wp_get_environment_type()
 wp_get_list_item_separator()
@@ -173,7 +171,6 @@ wp_has_ability_category()
 wp_high_priority_element_flag()
 wp_installing()
 wp_is_application_passwords_supported()
-wp_is_connector_registered()
 wp_is_file_mod_allowed()
 wp_is_json_request()
 wp_is_jsonp_request()
@@ -186,7 +183,6 @@ wp_rand()
 wp_script_modules()
 wp_scripts()
 wp_styles()
-wp_supports_ai()
 wp_suspend_cache_addition()
 wp_timezone_override_offset()
 wp_timezone_string()

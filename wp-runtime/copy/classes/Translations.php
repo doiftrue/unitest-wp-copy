@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/pomo/translations.php (WP 6.9.9)
+// wp-includes/pomo/translations.php (WP 6.9.12)
 if( ! class_exists( 'Translations' ) ) :
 		class Translations {
 			/**

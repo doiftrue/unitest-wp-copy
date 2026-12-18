@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/pomo/streams.php (WP 6.9.9)
+// wp-includes/pomo/streams.php (WP 6.9.12)
 if( ! class_exists( 'POMO_StringReader' ) ) :
 		class POMO_StringReader extends POMO_Reader {
 	

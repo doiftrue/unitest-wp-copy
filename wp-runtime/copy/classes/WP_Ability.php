@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/abilities-api/class-wp-ability.php (WP 6.9.9)
+// wp-includes/abilities-api/class-wp-ability.php (WP 6.9.12)
 if( ! class_exists( 'WP_Ability' ) ) :
 	class WP_Ability {
 	

@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-admin/includes/class-wp-screen.php (WP 6.9.9)
+// wp-admin/includes/class-wp-screen.php (WP 6.9.12)
 if( ! class_exists( 'WP_Screen' ) ) :
 	class WP_Screen {
 		/**

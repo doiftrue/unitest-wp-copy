@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/html-api/class-wp-html-span.php (WP 6.9.9)
+// wp-includes/html-api/class-wp-html-span.php (WP 6.9.12)
 if( ! class_exists( 'WP_HTML_Span' ) ) :
 	class WP_HTML_Span {
 		/**
