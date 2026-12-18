@@ -30,6 +30,12 @@ class WP_Sitemaps_Renderer__Test extends \PHPUnit\Framework\TestCase {
 	public function test__stylesheet_urls_for_permalinks_modes() {
 		$renderer = new WP_Sitemaps_Renderer();
 
+		if ( wp_version_compare( '>= 7.2.0' ) ) {
+			$this->assertSame( '', $renderer->get_sitemap_stylesheet_url() );
+			$this->assertSame( '', $renderer->get_sitemap_index_stylesheet_url() );
+			return;
+		}
+
 		$this->assertStringContainsString( '/wp-sitemap.xsl', $renderer->get_sitemap_stylesheet_url() );
 		$this->assertStringContainsString( '/wp-sitemap-index.xsl', $renderer->get_sitemap_index_stylesheet_url() );
 

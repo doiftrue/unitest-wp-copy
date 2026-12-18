@@ -3,13 +3,14 @@
 class WP_Font_Face__Test extends \PHPUnit\Framework\TestCase {
 
 	public function test__generate_and_print() {
+		$axis = wp_version_compare( '< 7.2.0' ) ? '"wght"' : 'wght';
 		ob_start();
 		new WP_Font_Face()->generate_and_print( [
 			[
 				[
 					'font-family'             => 'Open Sans',
 					'font-weight'             => 700,
-					'font-variation-settings' => [ '"wght"' => 700 ],
+					'font-variation-settings' => [ $axis => 700 ],
 					'src'                     => [
 						'https://example.com/font.ttf',
 						'https://example.com/font.woff2',

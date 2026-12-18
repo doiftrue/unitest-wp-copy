@@ -17,6 +17,20 @@ class WP_REST_Server__Runtime__Test extends \PHPUnit\Framework\TestCase {
 		parent::tearDown();
 	}
 
+	public function test__resolve_data_processing(): void {
+		if ( $wp_ver = wp_version_compare( '< 7.2.0' ) ) {
+			$this->markTestSkipped( "Data processing settings are unavailable on WP $wp_ver" );
+		}
+
+		$this->assertSame(
+			[ 'fields' => true, 'embed' => false, 'links' => false ],
+			WP_REST_Server::resolve_data_processing(
+				[ 'data_processing' => [ 'fields' => true, 'embed' => true ] ],
+				[ 'data_processing' => false ]
+			)
+		);
+	}
+
 	public function test__public_methods() {
 		$server = new WP_REST_Server();
 

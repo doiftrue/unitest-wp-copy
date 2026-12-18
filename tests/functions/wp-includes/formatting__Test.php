@@ -2,6 +2,16 @@
 
 class formatting__Test extends \PHPUnit\Framework\TestCase {
 
+	public function test__wp_truncate_slug(): void {
+		if( $wp_ver = wp_version_compare( '< 7.2.0' ) ){
+			$this->markTestSkipped( "wp_truncate_slug() not exists on WP $wp_ver" );
+		}
+
+		$this->assertSame( 'hello', wp_truncate_slug( 'hello-' ) );
+		$this->assertSame( 'abc', wp_truncate_slug( 'abcdef', 3 ) );
+		$this->assertSame( '%c3%a9', wp_truncate_slug( '%c3%a9%c3%a9', 8 ) );
+	}
+
 	public function test__zeroise(): void {
 		$this->assertEquals( '05', zeroise( 5, 2 ) );
 	}
