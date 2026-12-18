@@ -19,6 +19,17 @@ because its changes are shared by all WordPress-line tags that publish it.
 Availability for a particular WordPress line can be checked in the repository
 tags.
 
+## 5.3 - 2026-12-19
+
+### Added
+
+- Added WordPress 7.2 support, including `wp_truncate_slug()` and REST API
+  route and handler data processing settings.
+
+### Fixed
+
+- Switching WordPress lines now clears stale copies of moved functions.
+
 ## 5.2 - 2026-10-01
 
 ### Added
