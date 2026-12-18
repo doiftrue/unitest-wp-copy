@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-block-editor-context.php (WP 6.8.10)
+// wp-includes/class-wp-block-editor-context.php (WP 6.8.13)
 if( ! class_exists( 'WP_Block_Editor_Context' ) ) :
 	class WP_Block_Editor_Context {
 		/**

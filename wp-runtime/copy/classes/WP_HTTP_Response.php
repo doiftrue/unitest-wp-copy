@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-http-response.php (WP 6.8.10)
+// wp-includes/class-wp-http-response.php (WP 6.8.13)
 if( ! class_exists( 'WP_HTTP_Response' ) ) :
 	class WP_HTTP_Response {
 	

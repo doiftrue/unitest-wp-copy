@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/style-engine/class-wp-style-engine.php (WP 6.8.10)
+// wp-includes/style-engine/class-wp-style-engine.php (WP 6.8.13)
 if( ! class_exists( 'WP_Style_Engine' ) ) :
 	class WP_Style_Engine {
 		/**

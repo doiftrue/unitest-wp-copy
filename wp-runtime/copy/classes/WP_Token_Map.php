@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-token-map.php (WP 6.8.10)
+// wp-includes/class-wp-token-map.php (WP 6.8.13)
 if( ! class_exists( 'WP_Token_Map' ) ) :
 	class WP_Token_Map {
 		/**

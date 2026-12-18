@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-connector-registry.php (WP 7.1.2)
+// wp-includes/class-wp-connector-registry.php (WP 7.2)
 if( ! class_exists( 'WP_Connector_Registry' ) ) :
 	class WP_Connector_Registry {
 		/**
@@ -86,6 +86,7 @@ if( ! class_exists( 'WP_Connector_Registry' ) ) :
 		 * }
 		 * @return array|null The registered connector data on success, null on failure.
 		 *
+		 * @phpstan-param lowercase-string&non-empty-string $id
 		 * @phpstan-param array{
 		 *     name: non-empty-string,
 		 *     description?: string,
