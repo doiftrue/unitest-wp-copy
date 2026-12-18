@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/cron.php (WP 6.7.9)
+// wp-includes/cron.php (WP 6.7.12)
 if( ! function_exists( 'wp_get_schedules' ) ) :
 	function wp_get_schedules() {
 		$schedules = array(

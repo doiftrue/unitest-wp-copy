@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-phpass.php (WP 6.7.9)
+// wp-includes/class-phpass.php (WP 6.7.12)
 if( ! class_exists( 'PasswordHash' ) ) :
 	class PasswordHash {
 		var $itoa64;

@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/class-wp-speculation-rules.php (WP 7.1.2)
+// wp-includes/class-wp-speculation-rules.php (WP 7.2)
 if( ! class_exists( 'WP_Speculation_Rules' ) ) :
 	class WP_Speculation_Rules implements JsonSerializable {
 	
@@ -195,9 +195,7 @@ if( ! class_exists( 'WP_Speculation_Rules' ) ) :
 				}
 			}
 	
-			if ( ! isset( $this->rules_by_mode[ $mode ] ) ) {
-				$this->rules_by_mode[ $mode ] = array();
-			}
+			$this->rules_by_mode[ $mode ] ??= array();
 	
 			$this->rules_by_mode[ $mode ][ $id ] = $rule;
 			return true;

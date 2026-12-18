@@ -4,7 +4,7 @@
 
 namespace Unitest_WP_Copy;
 
-// wp-includes/class-wpdb.php (WP 6.7.9)
+// wp-includes/class-wpdb.php (WP 6.7.12)
 trait wpdb__Copied_Methods {
 
 	public function _escape( $data ) {

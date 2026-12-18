@@ -2,7 +2,7 @@
 
 // ------------------auto-generated---------------------
 
-// wp-includes/ms-site.php (WP 6.7.9)
+// wp-includes/ms-site.php (WP 6.7.12)
 if( ! function_exists( 'wp_cache_set_sites_last_changed' ) ) :
 	function wp_cache_set_sites_last_changed() {
 		wp_cache_set_last_changed( 'sites' );
