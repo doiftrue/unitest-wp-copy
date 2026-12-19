@@ -87,6 +87,13 @@ if( ! function_exists( 'wp_user_request_action_description' ) ) :
 endif;
 
 // wp-includes/user.php (WP 6.5.15)
+if( ! function_exists( 'wp_is_application_passwords_supported' ) ) :
+	function wp_is_application_passwords_supported() {
+		return is_ssl() || 'local' === wp_get_environment_type();
+	}
+endif;
+
+// wp-includes/user.php (WP 6.5.15)
 if( ! function_exists( 'wp_is_application_passwords_available' ) ) :
 	function wp_is_application_passwords_available() {
 		/**
@@ -104,6 +111,14 @@ endif;
 if( ! function_exists( 'wp_cache_set_users_last_changed' ) ) :
 	function wp_cache_set_users_last_changed() {
 		wp_cache_set_last_changed( 'users' );
+	}
+endif;
+
+// wp-includes/user.php (WP 6.5.15)
+if( ! function_exists( 'wp_get_session_token' ) ) :
+	function wp_get_session_token() {
+		$cookie = wp_parse_auth_cookie( '', 'logged_in' );
+		return ! empty( $cookie['token'] ) ? $cookie['token'] : '';
 	}
 endif;
 

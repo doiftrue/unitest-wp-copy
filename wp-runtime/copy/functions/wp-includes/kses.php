@@ -3,28 +3,6 @@
 // ------------------auto-generated---------------------
 
 // wp-includes/kses.php (WP 6.5.15)
-if( ! function_exists( 'wp_filter_global_styles_post' ) ) :
-	function wp_filter_global_styles_post( $data ) {
-		$decoded_data        = json_decode( wp_unslash( $data ), true );
-		$json_decoding_error = json_last_error();
-		if (
-			JSON_ERROR_NONE === $json_decoding_error &&
-			is_array( $decoded_data ) &&
-			isset( $decoded_data['isGlobalStylesUserThemeJSON'] ) &&
-			$decoded_data['isGlobalStylesUserThemeJSON']
-		) {
-			unset( $decoded_data['isGlobalStylesUserThemeJSON'] );
-	
-			$data_to_encode = WP_Theme_JSON::remove_insecure_properties( $decoded_data );
-	
-			$data_to_encode['isGlobalStylesUserThemeJSON'] = true;
-			return wp_slash( wp_json_encode( $data_to_encode ) );
-		}
-		return $data;
-	}
-endif;
-
-// wp-includes/kses.php (WP 6.5.15)
 if( ! function_exists( 'wp_kses_xml_named_entities' ) ) :
 	function wp_kses_xml_named_entities( $matches ) {
 		global $allowedentitynames, $allowedxmlentitynames;
