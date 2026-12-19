@@ -198,6 +198,25 @@ if( ! function_exists( 'register_post_status' ) ) :
 endif;
 
 // wp-includes/post.php (WP 6.8.13)
+if( ! function_exists( 'is_post_type_hierarchical' ) ) :
+	function is_post_type_hierarchical( $post_type ) {
+		if ( ! post_type_exists( $post_type ) ) {
+			return false;
+		}
+	
+		$post_type = get_post_type_object( $post_type );
+		return $post_type->hierarchical;
+	}
+endif;
+
+// wp-includes/post.php (WP 6.8.13)
+if( ! function_exists( 'post_type_exists' ) ) :
+	function post_type_exists( $post_type ) {
+		return (bool) get_post_type_object( $post_type );
+	}
+endif;
+
+// wp-includes/post.php (WP 6.8.13)
 if( ! function_exists( 'get_post_type_capabilities' ) ) :
 	function get_post_type_capabilities( $args ) {
 		if ( ! is_array( $args->capability_type ) ) {

@@ -207,7 +207,7 @@ if( ! function_exists( 'wp_http_validate_url' ) ) :
 			if ( preg_match( '#^(([1-9]?\d|1\d\d|25[0-5]|2[0-4]\d)\.){3}([1-9]?\d|1\d\d|25[0-5]|2[0-4]\d)$#', $host ) ) {
 				$ip = $host;
 			} else {
-				$ip = gethostbyname( $host );
+				$ip = \Unitest_WP_Copy\WP_Runtime::resolve_ipv4( $host );
 				if ( $ip === $host ) { // Error condition for gethostbyname().
 					return false;
 				}
