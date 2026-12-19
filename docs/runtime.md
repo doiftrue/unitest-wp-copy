@@ -91,6 +91,13 @@ Resetting `$GLOBALS['wp_filter']` also removes the OPTIONS integration and any
 other runtime-installed hooks. Tests that clear the hook registry must restore
 the filters they rely on.
 
+### Current network
+
+`get_current_network_id()` honors a WP_Mock handler first. Otherwise it returns
+`1` on single-site installations. On multisite it reads `get_current_site()->id`
+from memory and defaults to `1` when no ID is available. It never queries the
+network tables.
+
 ### `get_option()` and `get_site_option()` are runtime-adapted manual mocks.
 
 INFO: Stored options take priority, so a defined mock cannot override or influence configured runtime values.

@@ -35,7 +35,9 @@ class pluggable__mockable__Test extends \PHPUnit\Framework\TestCase {
 		$tick = wp_nonce_tick();
 		$expected = ceil( time() / ( DAY_IN_SECONDS / 2 ) );
 		$this->assertSame( $expected, $tick );
+	}
 
+	public function test__wp_nonce_tick__mockable_handler(): void {
 		\WP_Mock::userFunction( 'wp_nonce_tick', [ 'return' => 42 ] );
 		$this->assertSame( 42, wp_nonce_tick() );
 	}

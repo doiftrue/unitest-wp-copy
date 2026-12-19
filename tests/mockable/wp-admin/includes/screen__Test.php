@@ -16,7 +16,7 @@ class screen__mockable__Test extends \PHPUnit\Framework\TestCase {
 		parent::tearDown();
 	}
 
-	public function test__get_current_screen__fallback() {
+	public function test__get_current_screen() {
 		$this->assertNull( get_current_screen() );
 
 		$screen = WP_Screen::get( 'screen-current' );
@@ -25,7 +25,7 @@ class screen__mockable__Test extends \PHPUnit\Framework\TestCase {
 		$this->assertSame( $screen, get_current_screen() );
 	}
 
-	public function test__get_current_screen__handler() {
+	public function test__get_current_screen__mockable_handler() {
 		$expected = (object) [ 'id' => 'mocked-screen' ];
 
 		\WP_Mock::userFunction( 'get_current_screen' )

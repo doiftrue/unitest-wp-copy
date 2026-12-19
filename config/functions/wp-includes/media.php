@@ -1,6 +1,8 @@
 <?php
 
 return [
+	'wp_is_document_isolation_policy_supported' => '7.2.0',
+	'wp_is_cross_origin_isolated_request'       => '7.2.0 mockable',
 	'wp_get_image_encode_quality'               => '7.1.0',
 	'wp_get_chromium_major_version'             => '7.1.0 mockable',
 	'wp_img_tag_add_auto_sizes'                 => '6.7.0',

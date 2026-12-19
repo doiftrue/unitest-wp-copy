@@ -1,5 +1,33 @@
 # Symbol Eligibility Last Audit
 
+## WordPress 7.2 follow-up — 2026-12-19
+
+This is a targeted review, not a rerun of the whole-core inventory below.
+Use [SYMBOLS-INFO.md](../SYMBOLS-INFO.md) for current runtime symbols.
+
+- F03, network ID: resolved with a [runtime adapter](runtime.md#current-network).
+  The other F03 branches are separate decisions.
+- KSES: both attribute restriction helpers use `7.1.4 backported` in the
+  base config. WordPress 6.5.15 has neither.
+  WordPress 7.2's `wp_sanitize_html_kses()` uses the existing HTML and Block
+  APIs. The legacy parser remains the default. The pre-existing PDF object
+  callback still requires `wp_upload_dir()` and is not available.
+- `make phpunit.all` passed on 6.5.15, 6.6.12, 6.7.12, 6.8.13, 6.9.12,
+  7.0.9, 7.1.5 and 7.2, with version-specific skips on older lines.
+- Added note mention extraction and client schema preparation from 7.1,
+  plus client JSON value preparation, icon name validation, translation update
+  IDs and document isolation helpers from 7.2. Only the cross-origin request
+  state reader needs a new WP_Mock boundary.
+- `wp_get_abilities`, `wp_is_ini_value_changeable` and `wp_cache_supports`
+  now accept overrides. Six wrappers now use their underlying dependencies;
+  see [migration notes](../CHANGELOG.md#breaking-changes).
+- All 112 auto-mockable functions generated for 7.2 have dedicated fallback
+  and `__mockable_handler` tests. This checks both paths, not branch coverage.
+- See [open function decisions](symbol-eligibility-discussion.md) for note
+  marker removal, connector credentials and viewport queries.
+
+## Historical full audit — WordPress 7.1
+
 **Audit date:** 2026-09-19
 
 **Baseline commit:** `b3f484b`
@@ -36,10 +64,6 @@ Declaration counts include guarded/nested declarations and bundled libraries;
 they are not counts of eligible APIs. Config counts include compatibility
 functions even when PHP supplies their implementation. Version `7.1` was
 normalized to `7.1.0`, matching the parser's version comparison.
-
-The [audit inventory](symbol-eligibility-audit-inventory.md) records every active
-function and class, current configuration, named-dependency findings, and
-dedicated-test-name checks.
 
 Verification:
 
@@ -219,7 +243,7 @@ Exact-name checks found **42** functions without a dedicated
 `test__<function>__mockable_handler()` name. These are naming/coverage-review
 findings, not claims that all these behaviors are untested: some tests combine
 symbols or include override assertions in the fallback test (`wp_nonce_tick`,
-for example). The inventory identifies all affected entries.
+for example).
 
 ## Auto-Mockable decisions
 

@@ -33,39 +33,40 @@ class Functions_Copier extends Symbols_Copy_Strategy {
 
 		foreach( $funcs_data as $func_name => $info ){
 			$meta = $this->parse_func_info( $info );
-			if( ! $this->is_supported_for_current_wp( $meta['since'] ) ){
+			$required = $this->is_supported_for_current_wp( $meta['since'] );
+			if( ! $required && ! $meta['backported'] ){
 				continue;
 			}
 
 			$target = $meta['mockable'] ? 'mockable' : 'regular';
-			$split[ $target ][ $func_name ] = '';
+			$split[ $target ][ $func_name ] = $required;
 		}
 
 		return $split;
 	}
 
 	/**
-	 * Config value format: '6.8.0'  OR  'mockable' OR  '6.8.0 mockable'
+	 * Config value format: since version followed by optional flags in any order.
+	 * Examples: '6.8.0', '6.8.0 mockable', '7.1.4 backported', '7.1.4 backported mockable'.
 	 *
 	 * @return array{
 	 *     since:string,
-	 *     mockable:bool
+	 *     mockable:bool,
+	 *     backported:bool
 	 * }
 	 */
 	private function parse_func_info( string $info ): array {
-		if( ! trim( $info ) ){
-			return [
-				'since' => '0.0.0',
-				'mockable' => false,
-			];
+		$flags = preg_split( '~\s+~', trim( $info ), -1, PREG_SPLIT_NO_EMPTY );
+		$since = array_shift( $flags ) ?? '0.0.0';
+		$unknown = array_diff( $flags, [ 'mockable', 'backported' ] );
+		if( $unknown ){
+			throw new RuntimeException( 'Unknown function flags: ' . implode( ', ', $unknown ) );
 		}
 
-		$tokens = preg_split( '~\s+~', $info );
-		$tokens = array_values( array_filter( $tokens ) );
-
 		return [
-			'since' => $tokens[0] ?: '0.0.0',
-			'mockable' => (bool) ( $tokens[1] ?? '' ),
+			'since' => $since,
+			'mockable' => in_array( 'mockable', $flags, true ),
+			'backported' => in_array( 'backported', $flags, true ),
 		];
 	}
 
@@ -83,13 +84,24 @@ class Functions_Copier extends Symbols_Copy_Strategy {
 			return '';
 		}
 
-		$core_file_content = file_get_contents( "{$this->config->wp_core_dir}/$rel_file" );
+		$source = "{$this->config->wp_core_dir}/$rel_file";
+		if( ! is_file( $source ) ){
+			if( in_array( true, $func_names, true ) ){
+				throw new RuntimeException( "Missing function source file: $rel_file" );
+			}
+			return '';
+		}
+
+		$core_file_content = file_get_contents( $source );
 		$all_funcs_data = Helpers::get_class_func_code_from_php_code( $core_file_content, [ 'type' => 'func' ] );
 
 		$funcs_data = [];
 		$not_found_funcs = [];
 
-		foreach( array_keys( $func_names ) as $func_name ){
+		foreach( $func_names as $func_name => $required ){
+			if( ! $required && ! array_key_exists( $func_name, $all_funcs_data ) ){
+				continue;
+			}
 			$code_lines = $all_funcs_data[ $func_name ] ?? null;
 			if( ! is_array( $code_lines ) || ! $code_lines ){
 				$not_found_funcs[ $func_name ] = '';

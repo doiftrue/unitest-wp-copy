@@ -49,7 +49,25 @@ Merge rules:
 Functions:
 - regular: `'function_name' => '<since-version>'`
 - mockable: `'function_name' => '<since-version> mockable'`
+- backported: `'function_name' => '<since-version> backported'`
+- both flags: `'function_name' => '<since-version> backported mockable'`
 - remove inherited in override: `'function_name' => false`
+
+### Backported functions
+
+WordPress sometimes adds a new function to maintenance releases of older
+branches too. For example, WordPress 6.8.13 includes this KSES helper, but
+7.1.2 does not. Mark it `backported` and keep its original `@since` version:
+
+```php
+'_wp_kses_restricts_attribute_values' => '7.1.4 backported',
+```
+
+Before `7.1.4`, the parser checks the configured source file and copies the
+function only if it finds the declaration. From `7.1.4` onward, a missing
+declaration is an error.
+
+### Other symbol formats
 
 Symbols moved (`config/symbols-moved.php`):
 - structure:

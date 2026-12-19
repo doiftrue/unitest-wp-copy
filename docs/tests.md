@@ -60,9 +60,13 @@ protected function tearDown(): void {
 
 ## WordPress Version Compatibility
 
-This library supports multiple WP lines (see `README.md`). Tests run against all of them. The parser skips symbols whose `since` version is higher than the current WP line, so the function simply won't exist in older runtimes.
+This library supports multiple WP lines (see `README.md`). Tests run against all of them.
+For [backported functions](config.md#backported-functions), test older releases
+that ship the declaration too. Use known branch-specific introduction versions
+in test guards (see `kses__Test.php`), not just `function_exists()` on generated
+output: a missing copy on a supported branch must fail, not skip.
 
-**Rule**: if a symbol's `since` version in config is higher than the oldest supported WP line (`6.5`), its test **must** include a version-skip guard. Use the symbol's exact `since` version from config:
+**Rule for non-backported symbols**: if a symbol's `since` version in config is higher than the oldest supported WP line (`6.5`), its test **must** include a version-skip guard. Use the symbol's exact `since` version from config:
 
 Example (substitute the tested symbol name and its own `since` version):
 

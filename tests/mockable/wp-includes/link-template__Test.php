@@ -14,6 +14,24 @@ class link_template__mockable__Test extends \PHPUnit\Framework\TestCase {
 		parent::tearDown();
 	}
 
+	public function test__get_home_url__mockable_handler(): void {
+		$url = 'https://home.example/news';
+		\WP_Mock::userFunction( 'get_home_url' )->once()->with( null, 'news', 'https' )->andReturn( $url );
+		$this->assertSame( $url, home_url( 'news', 'https' ) );
+	}
+
+	public function test__get_site_url__mockable_handler(): void {
+		$url = 'https://site.example/wp';
+		\WP_Mock::userFunction( 'get_site_url' )->once()->with( null, 'wp', 'https' )->andReturn( $url );
+		$this->assertSame( $url, site_url( 'wp', 'https' ) );
+	}
+
+	public function test__get_admin_url__mockable_handler(): void {
+		$url = 'https://admin.example/edit.php';
+		\WP_Mock::userFunction( 'get_admin_url' )->once()->with( null, 'edit.php', 'admin' )->andReturn( $url );
+		$this->assertSame( $url, admin_url( 'edit.php' ) );
+	}
+
 	public function test__includes_url(): void {
 		$this->assertStringContainsString( '/wp-includes/x.js', includes_url( 'x.js' ) );
 	}

@@ -1,6 +1,20 @@
 <?php
 
 class comment__Test extends \PHPUnit\Framework\TestCase {
+
+	public function test__wp_get_note_mentioned_user_ids(): void {
+		if ( $wp_ver = wp_version_compare( '< 7.1.0' ) ) {
+			$this->markTestSkipped( "Note mentions unavailable on WP $wp_ver" );
+		}
+
+		$mention = '<span class="wp-note-mention user-42">Author</span>';
+		$content = $mention . '<span class="user-8">Other</span>'
+			. '<span class="user-0 wp-note-mention"></span>'
+			. '<span class="user-7 wp-note-mention"></span>' . $mention;
+		$this->assertSame( [ 42, 7 ], wp_get_note_mentioned_user_ids( $content ) );
+		$this->assertSame( [], wp_get_note_mentioned_user_ids( 'Plain text' ) );
+	}
+
 	public function test___clear_modified_cache_on_transition_comment_status() {
 		wp_cache_set( 'lastcommentmodified:gmt', 'value', 'timeinfo' );
 		_clear_modified_cache_on_transition_comment_status( 'approved', 'hold' );

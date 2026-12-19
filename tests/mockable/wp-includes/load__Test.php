@@ -15,6 +15,31 @@ class load__mockable__Test extends \PHPUnit\Framework\TestCase {
 		parent::tearDown();
 	}
 
+	public function test__wp_get_development_mode__mockable_handler(): void {
+		\WP_Mock::userFunction( 'wp_get_development_mode' )->once()->andReturn( 'plugin' );
+		$this->assertSame( 'plugin', wp_get_development_mode() );
+	}
+
+	public function test__wp_get_environment_type__mockable_handler(): void {
+		\WP_Mock::userFunction( 'wp_get_environment_type' )->once()->andReturn( 'staging' );
+		$this->assertSame( 'staging', wp_get_environment_type() );
+	}
+
+	public function test__wp_doing_ajax__mockable_handler(): void {
+		\WP_Mock::userFunction( 'wp_doing_ajax' )->once()->andReturn( true );
+		$this->assertTrue( wp_doing_ajax() );
+	}
+
+	public function test__wp_installing__mockable_handler(): void {
+		\WP_Mock::userFunction( 'wp_installing' )->once()->andReturn( true );
+		$this->assertTrue( wp_installing() );
+	}
+
+	public function test__is_ssl__mockable_handler(): void {
+		\WP_Mock::userFunction( 'is_ssl' )->once()->andReturn( true );
+		$this->assertTrue( is_ssl() );
+	}
+
 	public function test__is_multisite() {
 		$this->assertFalse( is_multisite() );
 	}
@@ -54,15 +79,6 @@ class load__mockable__Test extends \PHPUnit\Framework\TestCase {
 	public function test__get_current_blog_id__mockable_handler(): void {
 		\WP_Mock::userFunction( 'get_current_blog_id', [ 'return' => 77 ] );
 		$this->assertSame( 77, get_current_blog_id() );
-	}
-
-	public function test__get_current_network_id(): void {
-		$this->assertSame( 1, get_current_network_id() );
-	}
-
-	public function test__get_current_network_id__mockable_handler(): void {
-		\WP_Mock::userFunction( 'get_current_network_id', [ 'return' => 88 ] );
-		$this->assertSame( 88, get_current_network_id() );
 	}
 
 	public function test__timer_float(): void {

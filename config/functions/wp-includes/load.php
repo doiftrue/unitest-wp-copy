@@ -14,7 +14,7 @@ return [
 	'wp_doing_cron'              => '4.8.0 mockable',
 	'wp_is_file_mod_allowed'     => '4.8.0 mockable',
 	'wp_doing_ajax'              => '4.7.0 mockable',
-	'get_current_network_id'     => '4.6.0 mockable',
+	// 'get_current_network_id' => '4.6.0', // why: custom mock avoids database-backed network lookups
 	'wp_is_ini_value_changeable' => '4.6.0 mockable',
 	'wp_get_server_protocol'     => '4.4.0 mockable',
 	'wp_installing'              => '4.4.0 mockable', // note: in 99% is not installing, and it used as deps so add it

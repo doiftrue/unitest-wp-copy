@@ -16,6 +16,31 @@ class post__mockable__Test extends \PHPUnit\Framework\TestCase {
 		parent::tearDown();
 	}
 
+	public function test__is_post_status_viewable__mockable_handler(): void {
+		\WP_Mock::userFunction( 'is_post_status_viewable' )->once()->with( 'custom' )->andReturn( true );
+		$this->assertTrue( is_post_status_viewable( 'custom' ) );
+	}
+
+	public function test__is_post_type_viewable__mockable_handler(): void {
+		\WP_Mock::userFunction( 'is_post_type_viewable' )->once()->with( 'book' )->andReturn( true );
+		$this->assertTrue( is_post_type_viewable( 'book' ) );
+	}
+
+	public function test__get_post_type_object__mockable_handler(): void {
+		$type = (object) [ 'name' => 'book', 'hierarchical' => true ];
+		\WP_Mock::userFunction( 'get_post_type_object' )->with( 'book' )->andReturn( $type );
+		$this->assertSame( $type, get_post_type_object( 'book' ) );
+		$this->assertTrue( post_type_exists( 'book' ) );
+		$this->assertTrue( is_post_type_hierarchical( 'book' ) );
+	}
+
+	public function test__get_post_types__mockable_handler(): void {
+		$args = [ 'public' => true ];
+		$types = [ 'book' => 'book' ];
+		\WP_Mock::userFunction( 'get_post_types' )->once()->with( $args )->andReturn( $types );
+		$this->assertSame( $types, get_post_types( $args ) );
+	}
+
 	public function test__get_post_status_object(): void {
 		$status = (object) [ 'name' => 'publish' ];
 		$GLOBALS['wp_post_statuses']['publish'] = $status;

@@ -23,8 +23,20 @@ tags.
 
 ### Added
 
+- WordPress 7.2's HTML API sanitizer via `wp_sanitize_html_kses()` or by
+  returning `false` from the `wp_kses_force_legacy_parser` filter.
 - WP_Mock overrides for `wp_get_abilities()`, `wp_is_ini_value_changeable()`
   and `wp_cache_supports()`.
+- Client JSON Schema preparation and note mention extraction on WordPress
+  7.1+, plus JSON value preparation, icon name validation, translation update
+  IDs and document isolation checks on WordPress 7.2+.
+
+### Fixed
+
+- KSES now includes the attribute binding checks on WordPress lines that
+  ship them, including backports to 6.6 through 7.1.
+- `get_current_network_id()` now works on multisite without database lookups
+  and still honors WP_Mock overrides.
 
 ### Breaking changes
 

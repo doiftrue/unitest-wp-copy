@@ -1,6 +1,10 @@
 <?php
 
 return [
+	'wp_sanitize_html_kses'                               => '7.2.0',
+	'_wp_kses_restricts_attribute_values'                  => '7.1.4 backported',
+	'_wp_kses_directive_binds_value_restricted_attribute' => '7.1.4 backported',
+
 	'wp_filter_global_styles_post'        => '5.9.0',
 	'wp_kses_xml_named_entities'          => '5.5.0',
 	'wp_kses_uri_attributes'              => '5.0.1',

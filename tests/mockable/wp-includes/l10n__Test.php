@@ -14,6 +14,11 @@ class l10n__mockable__Test extends \PHPUnit\Framework\TestCase {
 		parent::tearDown();
 	}
 
+	public function test__get_locale__mockable_handler(): void {
+		\WP_Mock::userFunction( 'get_locale' )->once()->andReturn( 'de_DE' );
+		$this->assertSame( 'de_DE', get_locale() );
+	}
+
 	public function test__is_rtl(): void {
 		$this->assertIsBool( is_rtl() );
 	}

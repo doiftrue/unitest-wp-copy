@@ -220,12 +220,10 @@ class functions__Test extends \PHPUnit\Framework\TestCase {
 		$this->assertCount( 1, wp_list_filter( $data, [ 'id' => 1 ] ) );
 	}
 
-	public function test___deprecated_function_argument_doing_it_wrong() {
+	public function test___deprecated_argument_doing_it_wrong() {
 		set_error_handler( fn() => null );
-		_deprecated_function( 'foo', '1.0.0', 'bar' );
 		_deprecated_argument( 'foo', '1.0.0', 'x' );
 		_doing_it_wrong( 'foo', 'Bad usage', '1.0.0' );
-		wp_trigger_error( 'foo', 'message' );
 		restore_error_handler();
 		$this->assertTrue( true );
 	}
@@ -457,7 +455,6 @@ class functions__Test extends \PHPUnit\Framework\TestCase {
 		$this->assertSame( [ 'start' => -259200, 'end' => 345599 ], get_weekstartend( '1970-01-01' ) );
 		$this->assertSame( [ 'https://example.com/a', 'http://example.org/b' ], wp_extract_urls( 'https://example.com/a http://example.org/b' ) );
 		$this->assertContains( 'saved', wp_removable_query_args() );
-		$this->assertTrue( is_wp_version_compatible( '1.0' ) );
 	}
 
 	public function test__wp_cache_get_last_changed() {

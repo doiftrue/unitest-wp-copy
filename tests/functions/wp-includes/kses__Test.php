@@ -2,6 +2,70 @@
 
 class kses__Test extends \PHPUnit\Framework\TestCase {
 
+	private function require_attribute_restrictions(): void {
+		$since = [
+			'6.6' => '6.6.11',
+			'6.7' => '6.7.11',
+			'6.8' => '6.8.12',
+			'6.9' => '6.9.11',
+			'7.0' => '7.0.8',
+		][ substr( wp_version(), 0, 3 ) ] ?? '7.1.4';
+
+		if( $wp_ver = wp_version_compare( "< $since" ) ){
+			$this->markTestSkipped( "KSES attribute restriction helpers are unavailable on WP $wp_ver" );
+		}
+	}
+
+	public function test___wp_kses_restricts_attribute_values(): void {
+		$this->require_attribute_restrictions();
+		$this->assertFalse( _wp_kses_restricts_attribute_values( true ) );
+		$this->assertFalse( _wp_kses_restricts_attribute_values( [
+			'title' => true,
+			'disabled' => [ 'REQUIRED' => true, 'valueless' => 'y' ],
+		] ) );
+		$this->assertTrue( _wp_kses_restricts_attribute_values( [ 'type' => [ 'values' => [ 'button' ] ] ] ) );
+	}
+
+	public function test___wp_kses_directive_binds_value_restricted_attribute(): void {
+		$this->require_attribute_restrictions();
+		$allowed = [ 'type' => [ 'values' => [ 'button' ] ], 'title' => true, 'data-*' => true ];
+		$this->assertFalse( _wp_kses_directive_binds_value_restricted_attribute( 'title', $allowed ) );
+		$this->assertFalse( _wp_kses_directive_binds_value_restricted_attribute( 'data-wp-bind--type', [] ) );
+		$this->assertFalse( _wp_kses_directive_binds_value_restricted_attribute( 'data-wp-bind--title', $allowed ) );
+		$this->assertFalse( _wp_kses_directive_binds_value_restricted_attribute( 'data-wp-bind--data-id', $allowed ) );
+		$this->assertTrue( _wp_kses_directive_binds_value_restricted_attribute( 'data-wp-bind--type', $allowed ) );
+		$this->assertTrue( _wp_kses_directive_binds_value_restricted_attribute( 'data-wp-bind--unknown', $allowed ) );
+		$this->assertTrue( _wp_kses_directive_binds_value_restricted_attribute( 'data-wp-bind--type---id', $allowed ) );
+
+		$html = '<button data-wp-bind--type="state.type" data-wp-bind--title="state.title">OK</button>';
+		$this->assertSame( '<button data-wp-bind--title="state.title">OK</button>', wp_kses( $html, [ 'button' => $allowed ] ) );
+	}
+
+	public function test__wp_sanitize_html_kses(): void {
+		if( $wp_ver = wp_version_compare( '< 7.2.0' ) ){
+			$this->markTestSkipped( "wp_sanitize_html_kses() not available on WP $wp_ver" );
+		}
+
+		$this->assertSame( '<b>OK</b>', wp_sanitize_html_kses( '<b onclick="x">OK</b>', 'post' ) );
+		$mode = null;
+		$observe = static function ( $html ) use ( &$mode ) {
+			$mode = $GLOBALS['wp_kses_operating_mode'];
+			return $html;
+		};
+		$use_html_api = static fn() => false;
+		add_filter( 'wp_kses_force_legacy_parser', $use_html_api );
+		add_filter( 'pre_kses', $observe );
+		try {
+			$html = '<!-- wp:paragraph {"label":"<i>OK</i>"} --><p class="extra">Text</p>';
+			$expected = '<!-- wp:paragraph {"label":"OK"} --><p>Text</p><!-- /wp:paragraph -->';
+			$this->assertSame( $expected, wp_kses( $html, [ 'p' => [] ], [ 'https' ] ) );
+			$this->assertSame( 'html-api', $mode );
+		} finally {
+			remove_filter( 'pre_kses', $observe );
+			remove_filter( 'wp_kses_force_legacy_parser', $use_html_api );
+		}
+	}
+
 	public function test__wp_kses(): void {
 		$html = '<a href="http://e.com" onclick="x">ok</a><script>x</script>';
 		$allowed = [ 'a' => [ 'href' => true ] ];

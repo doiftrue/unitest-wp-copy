@@ -25,11 +25,13 @@ Run parser with:
 - generates traits from configured instance methods for use by runtime-adapted classes;
 - updates generated content after `// ------------------auto-generated---------------------`;
 - wraps copied symbols with `function_exists` or `class_exists` guards;
-- skips symbols whose `<since-version>` is higher than current `wp_version`;
+- skips symbols newer than `wp_version`, except for functions marked
+  [`backported`](config.md#backported-functions), which are copied when present;
 - applies post-processing via `Source_Code_Replacer`:
   - static method call rewrite (`Class::method()` -> `Class__method()`).
 
-If configured symbol is missing in source file, parser throws.
+Missing required symbols are errors. `backported` permits a missing declaration
+only below the configured version, never at or above it.
 
 ## Instance-method traits
 

@@ -1,39 +1,22 @@
 Symbol Eligibility Discussion
 =======
 
-Review Status
+Function review — WordPress 7.2
 ------
-The candidate decisions below were refreshed against WordPress 7.1 source.
 
-- 77 classes are active in `config/classes.php`.
-- 13 classes below still require a runtime-boundary or adapter decision.
-- 1 sitemap class is tracked separately in [symbol-eligibility-discussion-sitemap.md](symbol-eligibility-discussion-sitemap.md).
-- `WP_REST_Server` is supported through the runtime-adapter mechanism.
-- The remaining 664 declarations from the complete 7.0 inventory are covered by
-  `config/not-suitable-files.md`.
-
-
-Added After Re-review
-------
-These classes have dependency-complete, predictable behavior in the isolated
-runtime and are now active:
-
-- `WP_Block_Processor` — pure streaming parsing of block delimiters, HTML spans,
-  and JSON attributes; depends only on `WP_HTML_Span` and available PHP/WP
-  compatibility functions.
-- `WP_Block_Templates_Registry` — in-memory plugin-template registry; its
-  `WP_Block_Template`, `WP_Error`, `get_stylesheet()`,
-  `get_default_block_template_types()`, and `wp_parse_args()` dependencies are
-  available. The `register_block_template()` and
-  `unregister_block_template()` wrappers are included with it.
-- `WP_Font_Face` — validates caller-provided font declarations and generates CSS
-  in memory before printing a `<style>` element; it does not resolve or read font
-  files.
-- `WP_Abilities_Registry` and `WP_Ability_Categories_Registry` — in-memory
-  lifecycle-aware registries. Their complete public function surface is included;
-  callers must fire `init` and register values on the corresponding
-  `wp_abilities_api_*_init` actions, as in WordPress.
-
+- `wp_strip_inline_note_markers()` (`comment.php`): unlike mention extraction,
+  this mutates token spans through an anonymous `WP_HTML_Tag_Processor`
+  subclass. Check nested marks, malformed markup and preservation of inner
+  content against the copied HTML API before enabling it.
+- `wp_connectors_sanitize_application_password_credentials()` (`connectors.php`):
+  the option name is supplied by the caller or derived from `current_filter()`.
+  Arbitrary connector options cannot be guaranteed in the runtime store.
+  Revisit only with an explicit option provisioning contract.
+- `wp_get_viewport_media_queries()` (`global-styles-and-settings.php`):
+  copying the public `WP_Theme_JSON` method alone is insufficient. It calls
+  `sanitize_viewport_settings()`, which uses `DEFAULT_VIEWPORT_BREAKPOINTS`
+  and `get_viewport_breakpoint_value_in_pixels()`. Evaluate a reduced adapter
+  without loading theme data.
 
 Block Rendering and Theme JSON Boundary
 ------
@@ -111,10 +94,6 @@ unavailable Theme JSON state: `wp_get_global_settings()` and
 JSON subsystem, or provide an adapter that accepts settings/style variations as
 arguments while retaining the original conversion logic.
 
-`WP_Font_Collection` and `WP_Font_Library` remain unsuitable because filesystem
-and remote JSON loading are central to their public contract.
-
-
 Interactivity Runtime Boundary
 ------
 ### Requires a processing-only adapter
@@ -131,3 +110,5 @@ limited to `state()`, `config()`, `process_directives()`, and processing-time
 context/element access. Router markup, style enqueueing, footer hooks, and
 script-module registration should remain unsupported unless the project adopts
 those lifecycle boundaries explicitly.
+
+See also [open sitemap decisions](symbol-eligibility-discussion-sitemap.md).

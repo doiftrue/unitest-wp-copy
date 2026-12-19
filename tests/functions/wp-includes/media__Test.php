@@ -2,6 +2,22 @@
 
 class media__Test extends \PHPUnit\Framework\TestCase {
 
+	public function test__wp_is_document_isolation_policy_supported(): void {
+		if ( $wp_ver = wp_version_compare( '< 7.2.0' ) ) {
+			$this->markTestSkipped( "Document isolation policy unavailable on WP $wp_ver" );
+		}
+
+		$server = $_SERVER;
+		try {
+			$_SERVER['HTTP_USER_AGENT'] = 'Chrome/136.0';
+			$this->assertFalse( wp_is_document_isolation_policy_supported() );
+			$_SERVER['HTTP_USER_AGENT'] = 'Chrome/137.0';
+			$this->assertTrue( wp_is_document_isolation_policy_supported() );
+		} finally {
+			$_SERVER = $server;
+		}
+	}
+
 	protected function setUp(): void {
 		parent::setUp();
 		$GLOBALS['_wp_additional_image_sizes'] = [];
