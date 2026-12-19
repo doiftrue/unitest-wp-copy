@@ -20,6 +20,25 @@ class http__Test extends \PHPUnit\Framework\TestCase {
 	}
 
 	public function test__wp_http_validate_url() {
+		$url = 'https://demo.test/path';
+		$this->assertFalse( wp_http_validate_url( $url ) );
+
+		$resolve = static fn( $ip, $host ) => [
+			'demo.test' => '93.184.216.34',
+			'internal.test' => '192.168.0.1',
+			'invalid.test' => 'not-an-ip',
+		][ $host ] ?? $ip;
+
+		add_filter( 'unitest_wp_copy_resolve_ipv4', $resolve, 10, 2 );
+
+		try {
+			$this->assertSame( $url, wp_http_validate_url( $url ) );
+			$this->assertFalse( wp_http_validate_url( 'https://internal.test/' ) );
+			$this->assertFalse( wp_http_validate_url( 'https://invalid.test/' ) );
+		} finally {
+			remove_filter( 'unitest_wp_copy_resolve_ipv4', $resolve );
+		}
+
 		$this->assertSame(
 			'https://wp.test/path?a=1',
 			wp_http_validate_url( 'https://wp.test/path?a=1' )

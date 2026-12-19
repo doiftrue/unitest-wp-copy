@@ -13,7 +13,7 @@ return [
 	'plugin_dir_url'              => '2.8.0',
 	'remove_all_filters'          => '2.7.0',
 	'remove_all_actions'          => '2.7.0',
-	'register_uninstall_hook'     => '2.7.0',
+	// 'register_uninstall_hook'  => '2.7.0', // why: custom mock stores callbacks in memory
 	'_wp_call_all_hook'           => '2.5.0',
 	'has_filter'                  => '2.5.0',
 	'current_filter'              => '2.5.0',

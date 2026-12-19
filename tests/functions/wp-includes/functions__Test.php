@@ -530,8 +530,15 @@ class functions__Test extends \PHPUnit\Framework\TestCase {
 	public function test___validate_cache_id() {
 		$this->assertTrue( _validate_cache_id( 5 ) );
 		$this->assertTrue( _validate_cache_id( '42' ) );
-		$this->assertFalse( _validate_cache_id( 'abc' ) );
-		$this->assertFalse( _validate_cache_id( 3.14 ) );
+		$suppress = static fn() => false;
+		add_filter( 'doing_it_wrong_trigger_error', $suppress );
+
+		try {
+			$this->assertFalse( _validate_cache_id( 'abc' ) );
+			$this->assertFalse( _validate_cache_id( 3.14 ) );
+		} finally {
+			remove_filter( 'doing_it_wrong_trigger_error', $suppress );
+		}
 	}
 
 }

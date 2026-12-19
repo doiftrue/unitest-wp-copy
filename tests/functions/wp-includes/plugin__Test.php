@@ -185,11 +185,4 @@ class plugin__Test extends \PHPUnit\Framework\TestCase {
 		$this->assertNotFalse( has_action( 'deactivate_my-plugin/main.php', '__return_false' ) );
 	}
 
-	public function test__register_uninstall_hook() {
-		set_error_handler( fn() => null );
-		$plugin = new stdClass();
-		$this->assertNull( register_uninstall_hook( '/path/to/wp/wp-content/plugins/my-plugin/main.php', [ $plugin, 'run' ] ) );
-		restore_error_handler();
-	}
-
 }

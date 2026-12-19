@@ -230,10 +230,6 @@ class kses__Test extends \PHPUnit\Framework\TestCase {
 		$this->assertIsString( wp_filter_post_kses( '<a href="x" onclick="y">t</a>' ) );
 	}
 
-	public function test__wp_filter_global_styles_post(): void {
-		$this->assertIsString( wp_filter_global_styles_post( 'body{color:red}' ) );
-	}
-
 	public function test__wp_kses_post(): void {
 		$this->assertIsString( wp_kses_post( '<em>x</em><iframe></iframe>' ) );
 	}

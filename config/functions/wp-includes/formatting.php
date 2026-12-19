@@ -90,7 +90,6 @@ return [
 	'iso8601_to_datetime'                => '1.5.0',
 	'sanitize_email'                     => '1.5.0',
 	'human_time_diff'                    => '1.5.0',
-	'wp_trim_excerpt'                    => '1.5.0',
 	'_wp_specialchars'                   => '1.2.2',
 	'htmlentities2'                      => '1.2.2',
 	'seems_utf8'                         => '1.2.1',
@@ -118,6 +117,8 @@ return [
 
 /*
 Not suitable in isolated PHPUnit env:
+
+wp_trim_excerpt // why: automatic excerpts require post lookup and block rendering
 
 wp_rel_nofollow_callback            // why: deprecated
 wp_targeted_link_rel                // why: deprecated

@@ -5,8 +5,19 @@
 This is a targeted review, not a rerun of the whole-core inventory below.
 Use [SYMBOLS-INFO.md](../SYMBOLS-INFO.md) for current runtime symbols.
 
-- F03, network ID: resolved with a [runtime adapter](runtime.md#current-network).
-  The other F03 branches are separate decisions.
+- F03: network IDs and explicit-user MIME checks now use runtime adapters.
+  Uninstall hooks use in-memory options. Removed `wp_trim_excerpt()` and
+  `wp_filter_global_styles_post()` because their main paths require live
+  content or Theme JSON.
+- F04: the original default metadata callback now uses the
+  [in-memory subtype adapter](runtime.md#capabilities-and-metadata-defaults).
+- F05: retained the classes and documented [partial class support](runtime.md#partial-class-support).
+- F07: `wp_http_validate_url()` uses [offline resolution](runtime.md#offline-url-validation).
+- F08: `make php.run` passes PHP to the container via an environment variable
+  instead of interpolating code in a shell condition or writing a shared file.
+- F09: the multisite tests now restore blog globals, including `$wpdb`.
+  Seed `20260919` previously left `wp_5_postmeta` visible to metadata tests.
+  Both the default order and this seed passed on WordPress 7.2.
 - KSES: both attribute restriction helpers use `7.1.4 backported` in the
   base config. WordPress 6.5.15 has neither.
   WordPress 7.2's `wp_sanitize_html_kses()` uses the existing HTML and Block

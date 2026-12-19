@@ -107,14 +107,7 @@ docs.dev:
 	$(call node_run,-p 127.0.0.1:5173:5173, npm --prefix docs run dev -- --host 0.0.0.0)
 
 
+php.run: export PHP_RUN_CODE := $(value code)
 php.run: ## Run PHP code. Eg: make php.run code='echo "$wp_version\n";'
-	@if [ -z "$(strip $(value code))" ]; then \
-		echo 'Use: make php.run code='\''include "wp-core/wp-includes/version.php"; echo $$wp_version, "\\n";'\'''; \
-		exit 1; \
-	fi
-	$(file >tmp/.phprun.php,<?php)
-	$(file >>tmp/.phprun.php,$(value code))
-	@status=0; \
-	$(call php_run, , php tmp/.phprun.php) || status=$$?; \
-	rm -f tmp/.phprun.php; \
-	exit $$status
+	$(if $(strip $(value code)),,$(error Use: make php.run code='echo "Hello world\n";'))
+	$(call php_run, -e PHP_RUN_CODE, php -r \"\$$PHP_RUN_CODE\")

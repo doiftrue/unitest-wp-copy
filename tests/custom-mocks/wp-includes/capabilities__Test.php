@@ -15,6 +15,18 @@ class capabilities__custom_mocks__Test extends \PHPUnit\Framework\TestCase {
 		parent::tearDown();
 	}
 
+	public function test__user_can(): void {
+		$this->assertFalse( user_can( 7, 'edit_post', 42 ) );
+		$this->assertArrayNotHasKey( 'htm|html', get_allowed_mime_types( 7 ) );
+	}
+
+	public function test__user_can__mockable_handler(): void {
+		\WP_Mock::userFunction( 'user_can' )->once()->with( 7, 'edit_post', 42 )->andReturn( true );
+		\WP_Mock::userFunction( 'user_can' )->once()->with( 7, 'unfiltered_html' )->andReturn( true );
+		$this->assertTrue( user_can( 7, 'edit_post', 42 ) );
+		$this->assertArrayHasKey( 'htm|html', get_allowed_mime_types( 7 ) );
+	}
+
 	public function test__current_user_can(): void {
 		$this->assertFalse( current_user_can( 'edit_posts' ) );
 

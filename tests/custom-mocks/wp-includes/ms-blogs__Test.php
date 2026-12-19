@@ -5,16 +5,27 @@ require_once dirname( __DIR__, 3 ) . '/vendor/autoload.php';
 
 class ms_blogs__custom_mocks__Test extends \PHPUnit\Framework\TestCase {
 
+	private const BLOG_GLOBALS = [ 'blog_id', 'wpdb', 'table_prefix', 'current_blog_id', '_wp_switched_stack', 'switched' ];
+	private array $previous_globals;
+
 	protected function setUp(): void {
 		parent::setUp();
 		\WP_Mock::setUp();
 
+		$this->previous_globals = array_intersect_key( $GLOBALS, array_flip( self::BLOG_GLOBALS ) );
 		$GLOBALS['blog_id'] = 1;
 		$GLOBALS['wpdb']    = new \Unitest_WP_Copy\wpdb__Runtime();
 		unset( $GLOBALS['current_blog_id'], $GLOBALS['_wp_switched_stack'], $GLOBALS['switched'] );
 	}
 
 	protected function tearDown(): void {
+		foreach ( self::BLOG_GLOBALS as $key ) {
+			if ( array_key_exists( $key, $this->previous_globals ) ) {
+				$GLOBALS[ $key ] = $this->previous_globals[ $key ];
+			} else {
+				unset( $GLOBALS[ $key ] );
+			}
+		}
 		\WP_Mock::tearDown();
 		parent::tearDown();
 	}

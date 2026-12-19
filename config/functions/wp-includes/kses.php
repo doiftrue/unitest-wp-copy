@@ -5,7 +5,6 @@ return [
 	'_wp_kses_restricts_attribute_values'                  => '7.1.4 backported',
 	'_wp_kses_directive_binds_value_restricted_attribute' => '7.1.4 backported',
 
-	'wp_filter_global_styles_post'        => '5.9.0',
 	'wp_kses_xml_named_entities'          => '5.5.0',
 	'wp_kses_uri_attributes'              => '5.0.1',
 	'wp_kses_post_deep'                   => '4.4.2',
@@ -49,6 +48,8 @@ return [
 
 /*
 Not suitable in isolated PHPUnit env:
+
+wp_filter_global_styles_post // why: requires WP_Theme_JSON::remove_insecure_properties()
 
 kses_init                  // why: depends on current_user_can() runtime capability checks.
 kses_init_filters          // why: depends on current_user_can() runtime capability checks.

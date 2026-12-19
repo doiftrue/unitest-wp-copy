@@ -33,12 +33,22 @@ tags.
 
 ### Fixed
 
+- `register_uninstall_hook()` stores callbacks in memory and supports WP_Mock.
+- `get_allowed_mime_types( $user )` now checks the mockable `user_can()`
+  adapter, which denies capabilities by default.
+- `get_metadata_default()` now resolves defaults registered with `register_meta()`.
+  Provide subtypes through WP_Mock or the `get_object_subtype_{$object_type}` filter.
 - KSES now includes the attribute binding checks on WordPress lines that
   ship them, including backports to 6.6 through 7.1.
 - `get_current_network_id()` now works on multisite without database lookups
   and still honors WP_Mock overrides.
 
 ### Breaking changes
+
+- Removed `wp_trim_excerpt()` and `wp_filter_global_styles_post()`. Their
+  main paths require post rendering and Theme JSON, respectively.
+- `wp_http_validate_url()` no longer queries DNS. Provide external hostname
+  mappings with the `unitest_wp_copy_resolve_ipv4` filter.
 
 These functions now always run WordPress logic. Replace direct WP_Mock
 overrides with the following dependencies:

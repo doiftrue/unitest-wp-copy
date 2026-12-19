@@ -91,6 +91,38 @@ Resetting `$GLOBALS['wp_filter']` also removes the OPTIONS integration and any
 other runtime-installed hooks. Tests that clear the hook registry must restore
 the filters they rely on.
 
+### Capabilities and metadata defaults
+
+`user_can()` and `current_user_can()` deny capabilities unless overridden with
+WP_Mock. Neither loads users or roles. `get_object_subtype()` honors WP_Mock
+first; otherwise it passes an empty subtype and integer object ID through
+`get_object_subtype_{$object_type}`. `register_meta()` defaults use the original
+`filter_default_metadata()` callback without fetching stored metadata.
+
+### Uninstall hooks
+
+`register_uninstall_hook()` stores callbacks in the `uninstall_plugins` option
+by plugin basename. It does not persist or execute them. A WP_Mock handler
+replaces registration. Use `WP_Options::save_state()` and `restore_state()`
+to isolate changes between tests.
+
+### Offline URL validation
+
+`wp_http_validate_url()` keeps WordPress validation but never queries DNS.
+External hostnames are unresolved by default. Supply an IPv4 address for a
+lowercase hostname using the runtime filter. WordPress still checks the
+address and port. The home host and literal IPv4 addresses bypass resolution.
+
+```php
+$resolve = static fn( $ip, $host ) => 'demo.test' === $host ? '93.184.216.34' : $ip;
+add_filter( 'unitest_wp_copy_resolve_ipv4', $resolve, 10, 2 );
+try {
+    $url = wp_http_validate_url( 'https://demo.test/path' );
+} finally {
+    remove_filter( 'unitest_wp_copy_resolve_ipv4', $resolve );
+}
+```
+
 ### Current network
 
 `get_current_network_id()` honors a WP_Mock handler first. Otherwise it returns
@@ -125,3 +157,12 @@ This is not full WordPress:
 - only selected symbols are included;
 - DB/network/full bootstrap behavior is out of scope;
 - some symbols require targeted stubs/mocks/adaptations.
+
+### Partial class support
+
+| Class | Supported use and limits |
+| --- | --- |
+| `WP_Scripts` | Register and enqueue scripts in memory. `print_translations()` needs `load_script_textdomain()` when translations are configured. |
+| `WP_Script_Modules` | Register and queue modules directly. `add_hooks()` requires `wp_is_block_theme()`; `print_script_module_translations()` needs `load_script_module_textdomain()` for translated modules. |
+| `WP_Screen` | Use explicit screen IDs and in-memory options. `render_screen_meta()` can require `get_user_option()` for layout columns. Admin request handling and meta box rendering need additional admin state. |
+| `WP_Sitemaps_Renderer` | Use `get_sitemap_xml()` and `get_sitemap_index_xml()` with SimpleXML installed. `render_sitemap()` and `render_index()` send headers and print output. The missing-extension path needs `wp_die()`. |

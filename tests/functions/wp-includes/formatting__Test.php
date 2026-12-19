@@ -299,10 +299,6 @@ class formatting__Test extends \PHPUnit\Framework\TestCase {
 		$this->assertIsString( human_time_diff( time() - HOUR_IN_SECONDS ) );
 	}
 
-	public function test__wp_trim_excerpt(): void {
-		$this->assertIsString( wp_trim_excerpt( str_repeat( 'a ', 80 ) ) );
-	}
-
 	public function test__wp_trim_words(): void {
 		$this->assertStringContainsString( '&hellip;', wp_trim_words( str_repeat( 'a ', 50 ), 10 ) );
 	}

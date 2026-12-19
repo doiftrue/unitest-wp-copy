@@ -4,6 +4,7 @@ namespace Parser;
 class Source_Code_Replacer {
 
 	private static array $runtime_compat = [
+		'gethostbyname( $host )' => '\Unitest_WP_Copy\WP_Runtime::resolve_ipv4( $host )',
 		// Keep rest_is_ip_address() runtime-safe without Requests autoloader.
 		'WpOrg\\Requests\\Ipv6::check_ipv6(' => 'WP_Http__is_ip_address(',
 		// REST request/dispatch only needs these status constants, not the HTTP transport class.

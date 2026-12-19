@@ -6,6 +6,32 @@ class meta__Test extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['wp_meta_keys'] = [];
 	}
 
+	public function test__filter_default_metadata(): void {
+		$existing = has_filter( 'default_post_metadata', 'filter_default_metadata' );
+		$subtype = static fn( $type, $id ) => 7 === $id ? 'book' : $type;
+		add_filter( 'get_object_subtype_post', $subtype, 10, 2 );
+		try {
+			$this->assertTrue( register_meta( 'post', 'demo_label', [
+				'type' => 'string', 'single' => true, 'default' => 'Hello',
+			] ) );
+			$this->assertSame( 'Hello', get_metadata_default( 'post', 1, 'demo_label', true ) );
+			$this->assertSame( [ 'Hello' ], get_metadata_default( 'post', 1, 'demo_label', false ) );
+
+			$this->assertTrue( register_meta( 'post', 'demo_genre', [
+				'type' => 'string', 'object_subtype' => 'book', 'default' => 'Fiction',
+			] ) );
+			$this->assertSame( 'Fiction', get_metadata_default( 'post', 7, 'demo_genre', true ) );
+			$this->assertSame( '', get_metadata_default( 'post', 8, 'demo_genre', true ) );
+		} finally {
+			unregister_meta_key( 'post', 'demo_label' );
+			unregister_meta_key( 'post', 'demo_genre', 'book' );
+			remove_filter( 'get_object_subtype_post', $subtype );
+			if ( false === $existing ) {
+				remove_filter( 'default_post_metadata', 'filter_default_metadata' );
+			}
+		}
+	}
+
 	public function test__get_metadata_default() {
 		$this->assertSame( '', get_metadata_default( 'post', 1, 'key', true ) );
 		$this->assertSame( [], get_metadata_default( 'post', 1, 'key', false ) );

@@ -16,6 +16,7 @@ class Source_Code_Replacer__Test extends Project_TestCase {
 		$input  = <<<'PHP'
 			return [
 				WpOrg\Requests\Ipv6::check_ipv6( $ip ),
+				gethostbyname( $host ),
 				WP_Http::BAD_REQUEST,
 				WP_Http::MULTI_STATUS,
 			];
@@ -26,6 +27,7 @@ class Source_Code_Replacer__Test extends Project_TestCase {
 			<<<'PHP'
 				return [
 					WP_Http__is_ip_address( $ip ),
+					\Unitest_WP_Copy\WP_Runtime::resolve_ipv4( $host ),
 					400,
 					207,
 				];
