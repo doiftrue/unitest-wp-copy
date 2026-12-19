@@ -19,7 +19,7 @@ because its changes are shared by all WordPress-line tags that publish it.
 Availability for a particular WordPress line can be checked in the repository
 tags.
 
-## Unreleased
+## 6.0 - 2026-12-19
 
 ### Added
 
