@@ -3,6 +3,38 @@
 // ------------------auto-generated---------------------
 
 // wp-includes/comment.php (WP 7.1.5)
+if( ! function_exists( 'wp_get_note_mentioned_user_ids' ) ) :
+	function wp_get_note_mentioned_user_ids( string $content ): array {
+		if ( ! str_contains( $content, 'wp-note-mention' ) ) {
+			return array();
+		}
+	
+		$user_ids  = array();
+		$processor = new WP_HTML_Tag_Processor( $content );
+		while (
+			$processor->next_tag(
+				array(
+					'tag_name'   => 'SPAN',
+					'class_name' => 'wp-note-mention',
+				)
+			)
+		) {
+			foreach ( $processor->class_list() as $class_name ) {
+				if ( 1 === preg_match( '/^user-(\d+)$/', $class_name, $matches ) ) {
+					$user_id = (int) $matches[1];
+					if ( $user_id > 0 ) {
+						$user_ids[] = $user_id;
+					}
+					break;
+				}
+			}
+		}
+	
+		return array_values( array_unique( $user_ids, SORT_NUMERIC ) );
+	}
+endif;
+
+// wp-includes/comment.php (WP 7.1.5)
 if( ! function_exists( 'wp_should_disable_pings_for_environment' ) ) :
 	function wp_should_disable_pings_for_environment() {
 		$environment_type = wp_get_environment_type();
