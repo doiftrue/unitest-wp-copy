@@ -65,19 +65,3 @@ if( ! function_exists( 'get_taxonomy' ) ) :
 	}
 endif;
 
-// wp-includes/taxonomy.php (WP 6.7.12)
-if( ! function_exists( 'is_taxonomy_hierarchical' ) ) :
-	function is_taxonomy_hierarchical( $taxonomy ) {
-		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
-			return \Unitest_WP_Copy\WP_Mock_Utils::call( __FUNCTION__, func_get_args() );
-		}
-	
-		if ( ! taxonomy_exists( $taxonomy ) ) {
-			return false;
-		}
-	
-		$taxonomy = get_taxonomy( $taxonomy );
-		return $taxonomy->hierarchical;
-	}
-endif;
-

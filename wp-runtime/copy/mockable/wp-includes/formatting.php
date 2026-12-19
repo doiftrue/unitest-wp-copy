@@ -3,21 +3,6 @@
 // ------------------auto-generated---------------------
 
 // wp-includes/formatting.php (WP 6.7.12)
-if( ! function_exists( 'balanceTags' ) ) :
-	function balanceTags( $text, $force = false ) {  // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
-		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
-			return \Unitest_WP_Copy\WP_Mock_Utils::call( __FUNCTION__, func_get_args() );
-		}
-	
-		if ( $force || (int) get_option( 'use_balanceTags' ) === 1 ) {
-			return force_balance_tags( $text );
-		} else {
-			return $text;
-		}
-	}
-endif;
-
-// wp-includes/formatting.php (WP 6.7.12)
 if( ! function_exists( 'antispambot' ) ) :
 	function antispambot( $email_address, $hex_encoding = 0 ) {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {

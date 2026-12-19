@@ -9,6 +9,14 @@ class WP_Runtime {
 	private string $line_extra_dir;
 	private string $base_dir;
 
+	/**
+	 * Match gethostbyname()'s failure result without ever querying DNS.
+	 */
+	public static function resolve_ipv4( string $host ): string {
+		$ip = apply_filters( 'unitest_wp_copy_resolve_ipv4', null, strtolower( $host ) );
+		return filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ?: $host;
+	}
+
 	public static function boot(): self {
 		static $inst;
 		if ( ! $inst ) {
