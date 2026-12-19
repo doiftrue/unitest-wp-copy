@@ -12,24 +12,6 @@ if( ! function_exists( 'wp_cache_flush_group' ) ) :
 endif;
 
 // wp-includes/cache.php (WP 6.6.12)
-if( ! function_exists( 'wp_cache_supports' ) ) :
-	function wp_cache_supports( $feature ) {
-		switch ( $feature ) {
-			case 'add_multiple':
-			case 'set_multiple':
-			case 'get_multiple':
-			case 'delete_multiple':
-			case 'flush_runtime':
-			case 'flush_group':
-				return true;
-	
-			default:
-				return false;
-		}
-	}
-endif;
-
-// wp-includes/cache.php (WP 6.6.12)
 if( ! function_exists( 'wp_cache_add_multiple' ) ) :
 	function wp_cache_add_multiple( array $data, $group = '', $expire = 0 ) {
 		global $wp_object_cache;
