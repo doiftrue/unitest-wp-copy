@@ -41,18 +41,6 @@ if( ! function_exists( 'wp_unregister_ability' ) ) :
 endif;
 
 // wp-includes/abilities-api.php (WP 6.9.12)
-if( ! function_exists( 'wp_get_abilities' ) ) :
-	function wp_get_abilities(): array {
-		$registry = WP_Abilities_Registry::get_instance();
-		if ( null === $registry ) {
-			return array();
-		}
-	
-		return $registry->get_all_registered();
-	}
-endif;
-
-// wp-includes/abilities-api.php (WP 6.9.12)
 if( ! function_exists( 'wp_register_ability_category' ) ) :
 	function wp_register_ability_category( string $slug, array $args ): ?WP_Ability_Category {
 		if ( ! doing_action( 'wp_abilities_api_categories_init' ) ) {

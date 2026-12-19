@@ -153,33 +153,6 @@ if( ! function_exists( 'get_post_stati' ) ) :
 endif;
 
 // wp-includes/post.php (WP 6.9.12)
-if( ! function_exists( 'is_post_type_hierarchical' ) ) :
-	function is_post_type_hierarchical( $post_type ) {
-		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
-			return \Unitest_WP_Copy\WP_Mock_Utils::call( __FUNCTION__, func_get_args() );
-		}
-	
-		if ( ! post_type_exists( $post_type ) ) {
-			return false;
-		}
-	
-		$post_type = get_post_type_object( $post_type );
-		return $post_type->hierarchical;
-	}
-endif;
-
-// wp-includes/post.php (WP 6.9.12)
-if( ! function_exists( 'post_type_exists' ) ) :
-	function post_type_exists( $post_type ) {
-		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
-			return \Unitest_WP_Copy\WP_Mock_Utils::call( __FUNCTION__, func_get_args() );
-		}
-	
-		return (bool) get_post_type_object( $post_type );
-	}
-endif;
-
-// wp-includes/post.php (WP 6.9.12)
 if( ! function_exists( 'get_post_type_object' ) ) :
 	function get_post_type_object( $post_type ) {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {

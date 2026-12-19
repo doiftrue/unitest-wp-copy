@@ -173,29 +173,6 @@ if( ! function_exists( 'remove_all_actions' ) ) :
 endif;
 
 // wp-includes/plugin.php (WP 6.9.12)
-if( ! function_exists( 'register_uninstall_hook' ) ) :
-	function register_uninstall_hook( $file, $callback ) {
-		if ( is_array( $callback ) && is_object( $callback[0] ) ) {
-			_doing_it_wrong( __FUNCTION__, __( 'Only a static class method or function can be used in an uninstall hook.' ), '3.1.0' );
-			return;
-		}
-	
-		/*
-		 * The option should not be autoloaded, because it is not needed in most
-		 * cases. Emphasis should be put on using the 'uninstall.php' way of
-		 * uninstalling the plugin.
-		 */
-		$uninstallable_plugins = (array) get_option( 'uninstall_plugins' );
-		$plugin_basename       = plugin_basename( $file );
-	
-		if ( ! isset( $uninstallable_plugins[ $plugin_basename ] ) || $uninstallable_plugins[ $plugin_basename ] !== $callback ) {
-			$uninstallable_plugins[ $plugin_basename ] = $callback;
-			update_option( 'uninstall_plugins', $uninstallable_plugins );
-		}
-	}
-endif;
-
-// wp-includes/plugin.php (WP 6.9.12)
 if( ! function_exists( '_wp_call_all_hook' ) ) :
 	function _wp_call_all_hook( $args ) {
 		global $wp_filter;

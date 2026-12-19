@@ -49,6 +49,7 @@ final class WP_Options {
 		'registration'                => 'none',
 		'blog_upload_space'           => 100,
 		'https_migration_required'    => false,
+		'uninstall_plugins'           => [],
 	];
 
 	private const DEFAULT_SITE_OPTIONS = [
