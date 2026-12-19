@@ -19,6 +19,26 @@ because its changes are shared by all WordPress-line tags that publish it.
 Availability for a particular WordPress line can be checked in the repository
 tags.
 
+## Unreleased
+
+### Added
+
+- WP_Mock overrides for `wp_get_abilities()`, `wp_is_ini_value_changeable()`
+  and `wp_cache_supports()`.
+
+### Breaking changes
+
+These functions now always run WordPress logic. Replace direct WP_Mock
+overrides with the following dependencies:
+
+| Function | Mock or configure instead |
+|---|---|
+| `post_type_exists()`, `is_post_type_hierarchical()` | `get_post_type_object()` |
+| `is_taxonomy_hierarchical()` | `taxonomy_exists()` and `get_taxonomy()` |
+| `wp_is_application_passwords_supported()` | `is_ssl()` and `wp_get_environment_type()` |
+| `wp_get_session_token()` | `wp_parse_auth_cookie()` |
+| `balanceTags()` | The `use_balanceTags` option (unless forced) |
+
 ## 5.3 - 2026-12-19
 
 ### Added

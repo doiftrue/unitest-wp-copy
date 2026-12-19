@@ -2,6 +2,10 @@
 
 class formatting__Test extends \PHPUnit\Framework\TestCase {
 
+	public function test__balanceTags(): void {
+		$this->assertSame( '<b>a</b>', balanceTags( '<b>a', true ) );
+	}
+
 	public function test__wp_truncate_slug(): void {
 		if( $wp_ver = wp_version_compare( '< 7.2.0' ) ){
 			$this->markTestSkipped( "wp_truncate_slug() not exists on WP $wp_ver" );

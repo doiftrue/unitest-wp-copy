@@ -7,7 +7,7 @@ return [
 	'taxonomy_exists'                     => '3.0.0 mockable',
 	'register_taxonomy_for_object_type'   => '3.0.0',
 	'get_taxonomy'                        => '2.3.0 mockable',
-	'is_taxonomy_hierarchical'            => '2.3.0 mockable',
+	'is_taxonomy_hierarchical'            => '2.3.0',
 	'sanitize_term'                       => '2.3.0',
 	'sanitize_term_field'                 => '2.3.0',
 ];

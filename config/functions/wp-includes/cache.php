@@ -2,7 +2,7 @@
 
 return [
 	'wp_cache_flush_group'               => '6.1.0',
-	'wp_cache_supports'                  => '6.1.0',
+	'wp_cache_supports'                  => '6.1.0 mockable',
 	'wp_cache_add_multiple'              => '6.0.0',
 	'wp_cache_set_multiple'              => '6.0.0',
 	'wp_cache_delete_multiple'           => '6.0.0',

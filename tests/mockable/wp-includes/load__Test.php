@@ -19,6 +19,11 @@ class load__mockable__Test extends \PHPUnit\Framework\TestCase {
 		$this->assertFalse( is_multisite() );
 	}
 
+	public function test__wp_is_ini_value_changeable__mockable_handler(): void {
+		\WP_Mock::userFunction( 'wp_is_ini_value_changeable' )->with( 'memory_limit' )->once()->andReturn( false );
+		$this->assertFalse( wp_is_ini_value_changeable( 'memory_limit' ) );
+	}
+
 	public function test__is_multisite__mockable_handler() {
 		\WP_Mock::userFunction( 'is_multisite', [ 'return' => true ] );
 		$this->assertTrue( is_multisite() );

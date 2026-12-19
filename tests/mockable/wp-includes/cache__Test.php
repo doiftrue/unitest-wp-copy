@@ -16,6 +16,11 @@ class cache__mockable__Test extends \PHPUnit\Framework\TestCase {
 		parent::tearDown();
 	}
 
+	public function test__wp_cache_supports__mockable_handler(): void {
+		\WP_Mock::userFunction( 'wp_cache_supports' )->with( 'flush_group' )->once()->andReturn( false );
+		$this->assertFalse( wp_cache_supports( 'flush_group' ) );
+	}
+
 	public function test__wp_cache_get_multiple(): void {
 		wp_cache_set( 'a', 'alpha' );
 		wp_cache_set( 'b', 'beta' );

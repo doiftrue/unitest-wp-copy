@@ -15,16 +15,6 @@ class formatting__mockable__Test extends \PHPUnit\Framework\TestCase {
 		parent::tearDown();
 	}
 
-	public function test__balanceTags(): void {
-		$this->assertSame( '<b>a</b>', balanceTags( '<b>a', true ) );
-	}
-
-	public function test__balanceTags__mockable_handler(): void {
-		\WP_Mock::userFunction( 'balanceTags', [ 'return' => 'mocked-balanced' ] );
-
-		$this->assertSame( 'mocked-balanced', balanceTags( '<b>a' ) );
-	}
-
 	public function test__antispambot(): void {
 		$this->assertIsString( antispambot( 'test@example.com' ) );
 	}

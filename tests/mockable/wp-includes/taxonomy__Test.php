@@ -60,21 +60,6 @@ class taxonomy__mockable__Test extends \PHPUnit\Framework\TestCase {
 		$this->assertTrue( taxonomy_exists( 'unknown' ) );
 	}
 
-	public function test__is_taxonomy_hierarchical() {
-		$this->assertFalse( is_taxonomy_hierarchical( 'unknown' ) );
-
-		$GLOBALS['wp_taxonomies']['category'] = (object) [ 'name' => 'category', 'hierarchical' => true ];
-		$GLOBALS['wp_taxonomies']['post_tag'] = (object) [ 'name' => 'post_tag', 'hierarchical' => false ];
-
-		$this->assertTrue( is_taxonomy_hierarchical( 'category' ) );
-		$this->assertFalse( is_taxonomy_hierarchical( 'post_tag' ) );
-	}
-
-	public function test__is_taxonomy_hierarchical__mockable_handler() {
-		\WP_Mock::userFunction( 'is_taxonomy_hierarchical', [ 'return' => true ] );
-		$this->assertTrue( is_taxonomy_hierarchical( 'unknown' ) );
-	}
-
 	public function test__is_taxonomy_viewable() {
 		$this->assertFalse( is_taxonomy_viewable( 'unknown' ) );
 

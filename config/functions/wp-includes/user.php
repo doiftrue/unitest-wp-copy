@@ -6,10 +6,10 @@ return [
 	'_wp_privacy_action_request_types'          => '4.9.6',
 	'wp_register_user_personal_data_exporter'   => '4.9.6',
 	'wp_user_request_action_description'        => '4.9.6',
-	'wp_is_application_passwords_supported'     => '5.9.0 mockable',
+	'wp_is_application_passwords_supported'     => '5.9.0',
 	'wp_is_application_passwords_available'     => '5.6.0',
 	'wp_cache_set_users_last_changed'            => '6.3.0',
-	'wp_get_session_token'                       => '4.0.0 mockable',
+	'wp_get_session_token'                       => '4.0.0',
 	'sanitize_user_field'                        => '2.3.0',
 ];
 

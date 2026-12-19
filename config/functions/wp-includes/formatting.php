@@ -107,7 +107,7 @@ return [
 	'wptexturize'                        => '0.71',
 	'is_email'                           => '0.71',
 	'convert_chars'                      => '0.71',
-	'balanceTags'                        => '0.71 mockable',
+	'balanceTags'                        => '0.71',
 	'format_to_edit'                     => '0.71',
 	'backslashit'                        => '0.71',
 	'addslashes_gpc'                     => '0.71',

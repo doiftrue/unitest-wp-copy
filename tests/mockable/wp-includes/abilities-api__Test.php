@@ -14,6 +14,15 @@ class abilities_api__mockable__Test extends \PHPUnit\Framework\TestCase {
 		parent::tearDown();
 	}
 
+	public function test__wp_get_abilities__mockable_handler(): void {
+		if ( $wp_ver = wp_version_compare( '< 6.9.0' ) ) {
+			$this->markTestSkipped( "Abilities API unavailable on WP $wp_ver" );
+		}
+
+		\WP_Mock::userFunction( 'wp_get_abilities' )->once()->andReturn( [] );
+		$this->assertSame( [], wp_get_abilities() );
+	}
+
 	public function test__ability_lookup_helpers__mockable_handlers(): void {
 		if ( $wp_ver = wp_version_compare( '< 6.9.0' ) ) {
 			$this->markTestSkipped( "Ability API not exists on WP $wp_ver" );
