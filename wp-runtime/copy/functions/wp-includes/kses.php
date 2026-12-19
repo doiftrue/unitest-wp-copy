@@ -3,30 +3,65 @@
 // ------------------auto-generated---------------------
 
 // wp-includes/kses.php (WP 7.0.9)
-if( ! function_exists( 'wp_filter_global_styles_post' ) ) :
-	function wp_filter_global_styles_post( $data ) {
-		$decoded_data        = json_decode( wp_unslash( $data ), true );
-		$json_decoding_error = json_last_error();
-		if (
-			JSON_ERROR_NONE === $json_decoding_error &&
-			is_array( $decoded_data ) &&
-			isset( $decoded_data['isGlobalStylesUserThemeJSON'] ) &&
-			$decoded_data['isGlobalStylesUserThemeJSON']
-		) {
-			unset( $decoded_data['isGlobalStylesUserThemeJSON'] );
-	
-			$data_to_encode = WP_Theme_JSON::remove_insecure_properties( $decoded_data, 'custom' );
-	
-			$data_to_encode['isGlobalStylesUserThemeJSON'] = true;
-			/**
-			 * JSON encode the data stored in post content.
-			 * Escape characters that are likely to be mangled by HTML filters: "<>&".
-			 *
-			 * This matches the escaping in {@see WP_REST_Global_Styles_Controller::prepare_item_for_database()}.
-			 */
-			return wp_slash( wp_json_encode( $data_to_encode, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP ) );
+if( ! function_exists( '_wp_kses_restricts_attribute_values' ) ) :
+	function _wp_kses_restricts_attribute_values( $allowed_attributes ): bool {
+		if ( ! is_array( $allowed_attributes ) ) {
+			return false;
 		}
-		return $data;
+	
+		foreach ( $allowed_attributes as $attribute_rules ) {
+			if ( ! is_array( $attribute_rules ) ) {
+				continue;
+			}
+			foreach ( array_keys( $attribute_rules ) as $rule ) {
+				if ( ! in_array( strtolower( (string) $rule ), array( 'required', 'valueless' ), true ) ) {
+					return true;
+				}
+			}
+		}
+	
+		return false;
+	}
+endif;
+
+// wp-includes/kses.php (WP 7.0.9)
+if( ! function_exists( '_wp_kses_directive_binds_value_restricted_attribute' ) ) :
+	function _wp_kses_directive_binds_value_restricted_attribute( string $directive_name, $allowed_attributes ): bool {
+		if ( ! str_starts_with( $directive_name, 'data-wp-bind--' ) ) {
+			return false;
+		}
+	
+		if ( ! _wp_kses_restricts_attribute_values( $allowed_attributes ) ) {
+			return false;
+		}
+	
+		/*
+		 * Both the whole remainder of the name and the part before a unique ID are checked, so
+		 * that the result does not depend on how the unique ID is parsed. A binding with a unique
+		 * ID is not applied at all, so removing one changes nothing.
+		 */
+		$bound_attribute  = substr( $directive_name, strlen( 'data-wp-bind--' ) );
+		$bound_attributes = array( $bound_attribute );
+		$unique_id_index  = strpos( $bound_attribute, '---' );
+		if ( false !== $unique_id_index ) {
+			$bound_attributes[] = substr( $bound_attribute, 0, $unique_id_index );
+		}
+	
+		foreach ( $bound_attributes as $attribute_name ) {
+			if ( isset( $allowed_attributes[ $attribute_name ] ) ) {
+				$rules = $allowed_attributes[ $attribute_name ];
+			} elseif ( 1 === preg_match( '/^data-[a-z0-9_-]+$/', $attribute_name ) && isset( $allowed_attributes['data-*'] ) ) {
+				$rules = $allowed_attributes['data-*'];
+			} else {
+				return true;
+			}
+	
+			if ( ! $rules || is_array( $rules ) ) {
+				return true;
+			}
+		}
+	
+		return false;
 	}
 endif;
 

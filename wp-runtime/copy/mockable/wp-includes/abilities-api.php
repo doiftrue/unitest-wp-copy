@@ -3,6 +3,22 @@
 // ------------------auto-generated---------------------
 
 // wp-includes/abilities-api.php (WP 7.0.9)
+if( ! function_exists( 'wp_get_abilities' ) ) :
+	function wp_get_abilities(): array {
+		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
+			return \Unitest_WP_Copy\WP_Mock_Utils::call( __FUNCTION__, func_get_args() );
+		}
+	
+		$registry = WP_Abilities_Registry::get_instance();
+		if ( null === $registry ) {
+			return array();
+		}
+	
+		return $registry->get_all_registered();
+	}
+endif;
+
+// wp-includes/abilities-api.php (WP 7.0.9)
 if( ! function_exists( 'wp_has_ability' ) ) :
 	function wp_has_ability( string $name ): bool {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
