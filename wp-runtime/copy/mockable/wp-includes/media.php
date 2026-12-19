@@ -3,6 +3,19 @@
 // ------------------auto-generated---------------------
 
 // wp-includes/media.php (WP 7.2)
+if( ! function_exists( 'wp_is_cross_origin_isolated_request' ) ) :
+	function wp_is_cross_origin_isolated_request(): bool {
+		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {
+			return \Unitest_WP_Copy\WP_Mock_Utils::call( __FUNCTION__, func_get_args() );
+		}
+	
+		global $_wp_cross_origin_isolated;
+	
+		return true === $_wp_cross_origin_isolated;
+	}
+endif;
+
+// wp-includes/media.php (WP 7.2)
 if( ! function_exists( 'wp_get_chromium_major_version' ) ) :
 	function wp_get_chromium_major_version(): ?int {
 		if ( \Unitest_WP_Copy\WP_Mock_Utils::has_handler( __FUNCTION__ ) ) {

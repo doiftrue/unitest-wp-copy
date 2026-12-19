@@ -3,6 +3,15 @@
 // ------------------auto-generated---------------------
 
 // wp-includes/media.php (WP 7.2)
+if( ! function_exists( 'wp_is_document_isolation_policy_supported' ) ) :
+	function wp_is_document_isolation_policy_supported(): bool {
+		$chromium_version = wp_get_chromium_major_version();
+	
+		return null !== $chromium_version && $chromium_version >= 137;
+	}
+endif;
+
+// wp-includes/media.php (WP 7.2)
 if( ! function_exists( 'wp_get_image_encode_quality' ) ) :
 	function wp_get_image_encode_quality( string $mime_type, array $size = array(), ?int $default_quality = null ): int {
 		if ( null === $default_quality ) {

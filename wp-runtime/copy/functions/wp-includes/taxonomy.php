@@ -71,6 +71,18 @@ if( ! function_exists( 'register_taxonomy_for_object_type' ) ) :
 endif;
 
 // wp-includes/taxonomy.php (WP 7.2)
+if( ! function_exists( 'is_taxonomy_hierarchical' ) ) :
+	function is_taxonomy_hierarchical( $taxonomy ) {
+		if ( ! taxonomy_exists( $taxonomy ) ) {
+			return false;
+		}
+	
+		$taxonomy = get_taxonomy( $taxonomy );
+		return $taxonomy->hierarchical;
+	}
+endif;
+
+// wp-includes/taxonomy.php (WP 7.2)
 if( ! function_exists( 'sanitize_term' ) ) :
 	function sanitize_term( $term, $taxonomy, $context = 'display' ) {
 		$fields = array( 'term_id', 'name', 'description', 'slug', 'count', 'parent', 'term_group', 'term_taxonomy_id', 'object_id' );
